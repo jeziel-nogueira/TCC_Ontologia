@@ -1,0 +1,1697 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+	xmlns="https://w3id.org/astbits/ontology#"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:xml="http://www.w3.org/XML/1998/namespace"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:ontology="https://w3id.org/astbits/ontology#"
+	xmlns:webprotege="http://webprotege.stanford.edu/">
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+	<rdfs:comment xml:lang="pt">ASTBITS KG v0.4 — revisão semântica par a par dos 22 KCs (231 pares), mantendo apenas hasPrerequisite, uses e specializes.</rdfs:comment>
+	<rdfs:label xml:lang="pt">ASTBITS — KG Provisório Multilinguagem</rdfs:label>
+	<owl:versionInfo>0.4</owl:versionInfo>
+</rdf:Description>
+<!--  -->
+<!--  -->
+<!-- ################################################################# -->
+<!-- # -->
+<!-- #    Annotation properties -->
+<!-- # -->
+<!-- ################################################################# -->
+<!--  -->
+<!--  -->
+<!-- http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled -->
+
+<rdf:Description rdf:about="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+</rdf:Description>
+<!--  -->
+<!--  -->
+<!--  -->
+<!-- ################################################################# -->
+<!-- # -->
+<!-- #    Object Properties -->
+<!-- # -->
+<!-- ################################################################# -->
+<!--  -->
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#assignsVariable -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#assignsVariable">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">assignsVariable</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#belongsToArea -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#belongsToArea">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+	<rdfs:label xml:lang="pt">pertence à área</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#comparesWith -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#comparesWith">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">comparesWith</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#containsNode -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#containsNode">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">containsNode</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#demonstratesMisconception -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#demonstratesMisconception">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+	<rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:range rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">demonstratesMisconception</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#evaluatesVariable -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#evaluatesVariable">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">evaluatesVariable</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#hasCondition -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#hasCondition">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">hasCondition</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#hasConditionVariable -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#hasConditionVariable">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">hasConditionVariable</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#hasFalseBranch -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#hasFalseBranch">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">hasFalseBranch</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#hasPrerequisite -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#hasPrerequisite">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+	<rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:comment xml:lang="pt">Relação epistemológica: o objeto representa conhecimento antecedente necessário para a compreensão adequada do sujeito. Propriedade transitiva.</rdfs:comment>
+	<rdfs:label xml:lang="pt">tem pré-requisito</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#hasSameStructure -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#hasSameStructure">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">hasSameStructure</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#hasThenBody -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#hasThenBody">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">hasThenBody</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#hasTrueBranch -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#hasTrueBranch">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">hasTrueBranch</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#immediatelyPrecedes -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#immediatelyPrecedes">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:label xml:lang="pt-br">immediatelyPrecedes</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#isEvidencedBy -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#isEvidencedBy">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+	<rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:range rdf:resource="https://w3id.org/astbits/ontology#ASTNode"/>
+	<rdfs:label xml:lang="pt-br">isEvidencedBy</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#specializes -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#specializes">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+	<rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:comment xml:lang="pt">Relação taxonômica entre KCs: o sujeito é uma forma mais específica do objeto. Propriedade transitiva.</rdfs:comment>
+	<rdfs:label xml:lang="pt">especializa</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#uses -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#uses">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+	<rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:comment xml:lang="pt">Relação epistemológica/operacional: o sujeito emprega o objeto em sua manifestação ou operação, sem implicar necessariamente precedência pedagógica. Não transitiva.</rdfs:comment>
+	<rdfs:label xml:lang="pt">utiliza</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!--  -->
+<!--  -->
+<!-- ################################################################# -->
+<!-- # -->
+<!-- #    Data properties -->
+<!-- # -->
+<!-- ################################################################# -->
+<!--  -->
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#evaluatesToConstant -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#evaluatesToConstant">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+	<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+	<rdfs:label xml:lang="pt-br">evaluatesToConstant</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#genericHint -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#genericHint">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+	<rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+	<rdfs:label xml:lang="pt">hint genérica</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#hasInitialValue -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#hasInitialValue">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+	<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+	<rdfs:label xml:lang="pt-br">hasInitialValue</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#isAccumulatorVariable -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#isAccumulatorVariable">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+	<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+	<rdfs:label xml:lang="pt-br">isAccumulatorVariable</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#isConstant -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#isConstant">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+	<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+	<rdfs:label xml:lang="pt-br">isConstant</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#isSingleOperand -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#isSingleOperand">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+	<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+	<rdfs:label xml:lang="pt-br">isSingleOperand</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#kcId -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#kcId">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+	<rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+	<rdfs:label xml:lang="pt">identificador do KC</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!--  -->
+<!--  -->
+<!-- ################################################################# -->
+<!-- # -->
+<!-- #    Classes -->
+<!-- # -->
+<!-- ################################################################# -->
+<!--  -->
+<!--  -->
+<!-- http://webprotege.stanford.edu/RCGvlwoKo6J59R9lXzQiMib -->
+
+<rdf:Description rdf:about="http://webprotege.stanford.edu/RCGvlwoKo6J59R9lXzQiMib">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">LoopInfinito</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- http://webprotege.stanford.edu/RDrXEiine2AcP2iuXyWdkpD -->
+
+<rdf:Description rdf:about="http://webprotege.stanford.edu/RDrXEiine2AcP2iuXyWdkpD">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">VariavelNaoInicializada</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- http://webprotege.stanford.edu/RsGSUtdAKaG9NNCj16gvTb -->
+
+<rdf:Description rdf:about="http://webprotege.stanford.edu/RsGSUtdAKaG9NNCj16gvTb">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">CondicionalVazia</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#ASTNode -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#ASTNode">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:label xml:lang="pt-br">ASTNode</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#AttrNode -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#AttrNode">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTNode"/>
+	<rdfs:label xml:lang="pt-br">AttrNode</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#ForNode -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#ForNode">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTNode"/>
+	<rdfs:label xml:lang="pt-br">ForNode</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#IfNode -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#IfNode">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTNode"/>
+	<rdfs:label xml:lang="pt-br">IfNode</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KnowledgeArea -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KnowledgeArea">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:label xml:lang="pt">Área de Conhecimento</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KnowledgeComponent -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KnowledgeComponent">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:label xml:lang="pt">Componente de Conhecimento</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Misconception -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Misconception">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:label xml:lang="pt-br">Misconception</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#ReadNode -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#ReadNode">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTNode"/>
+	<rdfs:label xml:lang="pt-br">ReadNode</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#WhileNode -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#WhileNode">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTNode"/>
+	<rdfs:label xml:lang="pt-br">WhileNode</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#WriteNode -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#WriteNode">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+	<rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTNode"/>
+	<rdfs:label xml:lang="pt-br">WriteNode</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!--  -->
+<!--  -->
+<!-- ################################################################# -->
+<!-- # -->
+<!-- #    Individuals -->
+<!-- # -->
+<!-- ################################################################# -->
+<!--  -->
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#AREA_ALG -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_ALG">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+	<rdfs:label xml:lang="pt">Algoritmos</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#AREA_CF -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_CF">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+	<rdfs:label xml:lang="pt">Controle de Fluxo</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#AREA_DE -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_DE">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+	<rdfs:label xml:lang="pt">Dados e Expressões</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#AREA_ED -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_ED">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+	<rdfs:label xml:lang="pt">Estruturas de Dados</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#AREA_ES -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_ES">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+	<rdfs:label xml:lang="pt">Entrada e Saída</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#AREA_MOD -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_MOD">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+	<rdfs:label xml:lang="pt">Modularização</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#AREA_REC -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_REC">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+	<rdfs:label xml:lang="pt">Recursão</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Condicao_Fixa -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Condicao_Fixa">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#ASTNode"/>
+	<isConstant rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isConstant>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_AutoAtribuicaoRedundante -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_AutoAtribuicaoRedundante">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_AutoAtribuicaoRedundante</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_CondicaoEstatica -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_CondicaoEstatica">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_CondicaoEstatica</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_DesvioVazio -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_DesvioVazio">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_DesvioVazio</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_FalsaAtualizacaoEstado -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_FalsaAtualizacaoEstado">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_FalsaAtualizacaoEstado</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_Hardcoding -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_Hardcoding">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_Hardcoding</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_InicializacaoAcumuladorNoLaco -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_InicializacaoAcumuladorNoLaco">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_InicializacaoAcumuladorNoLaco</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_LoopInfinito -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_LoopInfinito">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_LoopInfinito</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_RamificacoesIdenticas -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_RamificacoesIdenticas">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_RamificacoesIdenticas</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_SaidaPrematuraNoLaco -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_SaidaPrematuraNoLaco">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_SaidaPrematuraNoLaco</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_SobrescritaImediata -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_SobrescritaImediata">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_SobrescritaImediata</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Erro_VariavelNaoInicializada -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Erro_VariavelNaoInicializada">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#Misconception"/>
+	<rdfs:label xml:lang="pt-br">Erro_VariavelNaoInicializada</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_ALG_01 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ALG_01">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ALG"/>
+	<genericHint xml:lang="pt">Hint de Conceito de Algoritmo</genericHint>
+	<kcId>KC_ALG_01</kcId>
+	<rdfs:label xml:lang="pt">Conceito de algoritmo</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_CF_01 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_CF_01">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_CF"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_01"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_05"/>
+	<genericHint xml:lang="pt">Hint de Estado do Programa</genericHint>
+	<kcId>KC_CF_01</kcId>
+	<rdfs:label xml:lang="pt">Estado do programa</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_CF_02 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_CF_02">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_CF"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_ALG_01"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_CF_01"/>
+	<genericHint xml:lang="pt">Hint de Fluxo de Controle</genericHint>
+	<kcId>KC_CF_02</kcId>
+	<rdfs:label xml:lang="pt">Fluxo de controle</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_CF_03 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_CF_03">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_CF"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_ALG_01"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_CF_02"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+	<genericHint xml:lang="pt">Hint de Estrutura Condicional</genericHint>
+	<kcId>KC_CF_03</kcId>
+	<rdfs:label xml:lang="pt">Condicional</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_CF_04 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_CF_04">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_CF"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_ALG_01"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_CF_02"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+	<genericHint xml:lang="pt">Hint de Iteração</genericHint>
+	<kcId>KC_CF_04</kcId>
+	<rdfs:label xml:lang="pt">Iteração</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_DE_01 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_DE_01">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_DE"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_02"/>
+	<genericHint xml:lang="pt">Hint de Variável</genericHint>
+	<kcId>KC_DE_01</kcId>
+	<rdfs:label xml:lang="pt">Variável</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_DE_02 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_DE_02">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_DE"/>
+	<genericHint xml:lang="pt">Hint de Tipo de Dado</genericHint>
+	<kcId>KC_DE_02</kcId>
+	<rdfs:label xml:lang="pt">Tipo de dado</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_DE_03 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_DE_03">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_DE"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_01"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_02"/>
+	<genericHint xml:lang="pt">Hint de Expressão</genericHint>
+	<kcId>KC_DE_03</kcId>
+	<rdfs:label xml:lang="pt">Expressão</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_DE_04 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_DE_04">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_DE"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_02"/>
+	<genericHint xml:lang="pt">Hint de Avaliação de Expressão</genericHint>
+	<kcId>KC_DE_04</kcId>
+	<rdfs:label xml:lang="pt">Avaliação de expressão</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_DE_05 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_DE_05">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_DE"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_DE_01"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+	<genericHint xml:lang="pt">Hint de Atribuição</genericHint>
+	<kcId>KC_DE_05</kcId>
+	<rdfs:label xml:lang="pt">Atribuição</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_ED_01 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ED_01">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ED"/>
+	<genericHint xml:lang="pt">Hint de Sequência</genericHint>
+	<kcId>KC_ED_01</kcId>
+	<rdfs:label xml:lang="pt">Sequência</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_ED_02 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ED_02">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ED"/>
+	<specializes rdf:resource="https://w3id.org/astbits/ontology#KC_ED_01"/>
+	<genericHint xml:lang="pt">Hint de Array/Lista</genericHint>
+	<kcId>KC_ED_02</kcId>
+	<rdfs:label xml:lang="pt">Array/Lista</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_ED_03 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ED_03">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ED"/>
+	<specializes rdf:resource="https://w3id.org/astbits/ontology#KC_ED_01"/>
+	<genericHint xml:lang="pt">Hint de String</genericHint>
+	<kcId>KC_ED_03</kcId>
+	<rdfs:label xml:lang="pt">String</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_ED_04 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ED_04">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ED"/>
+	<specializes rdf:resource="https://w3id.org/astbits/ontology#KC_ED_01"/>
+	<genericHint xml:lang="pt">Hint de Pilha</genericHint>
+	<kcId>KC_ED_04</kcId>
+	<rdfs:label xml:lang="pt">Pilha</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_ED_05 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ED_05">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ED"/>
+	<specializes rdf:resource="https://w3id.org/astbits/ontology#KC_ED_01"/>
+	<genericHint xml:lang="pt">Hint de Fila</genericHint>
+	<kcId>KC_ED_05</kcId>
+	<rdfs:label xml:lang="pt">Fila</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_ES_01 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ES_01">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ES"/>
+	<genericHint xml:lang="pt">Hint de Entrada Básica</genericHint>
+	<kcId>KC_ES_01</kcId>
+	<rdfs:label xml:lang="pt">Entrada básica</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_ES_02 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ES_02">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ES"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+	<genericHint xml:lang="pt">Hint de Saída Básica</genericHint>
+	<kcId>KC_ES_02</kcId>
+	<rdfs:label xml:lang="pt">Saída básica</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_MOD_01 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_MOD_01">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_MOD"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_ALG_01"/>
+	<genericHint xml:lang="pt">Hint de Função</genericHint>
+	<kcId>KC_MOD_01</kcId>
+	<rdfs:label xml:lang="pt">Função</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_MOD_02 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_MOD_02">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_MOD"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_ALG_01"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_MOD_01"/>
+	<genericHint xml:lang="pt">Hint de Parâmetro</genericHint>
+	<kcId>KC_MOD_02</kcId>
+	<rdfs:label xml:lang="pt">Parâmetro</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_MOD_03 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_MOD_03">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_MOD"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_DE_01"/>
+	<genericHint xml:lang="pt">Hint de Escopo</genericHint>
+	<kcId>KC_MOD_03</kcId>
+	<rdfs:label xml:lang="pt">Escopo</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_MOD_04 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_MOD_04">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_MOD"/>
+	<uses rdf:resource="https://w3id.org/astbits/ontology#KC_MOD_01"/>
+	<genericHint xml:lang="pt">Hint de Abstração</genericHint>
+	<kcId>KC_MOD_04</kcId>
+	<rdfs:label xml:lang="pt">Abstração</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#KC_REC_01 -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_REC_01">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_REC"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_ALG_01"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_CF_02"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_CF_03"/>
+	<hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_MOD_01"/>
+	<genericHint xml:lang="pt">Hint de Recursão</genericHint>
+	<kcId>KC_REC_01</kcId>
+	<rdfs:label xml:lang="pt">Recursão</rdfs:label>
+</rdf:Description>
+<!--  -->
+<!-- https://w3id.org/astbits/ontology#Meu_If_Bugado -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#Meu_If_Bugado">
+	<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#ASTNode"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#IfNode"/>
+	<rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+	<demonstratesMisconception rdf:resource="https://w3id.org/astbits/ontology#Erro_CondicaoEstatica"/>
+	<hasCondition rdf:resource="https://w3id.org/astbits/ontology#Condicao_Fixa"/>
+</rdf:Description>
+<!--  -->
+<!--  -->
+<!--  -->
+<!-- ################################################################# -->
+<!-- # -->
+<!-- #    Rules -->
+<!-- # -->
+<!-- ################################################################# -->
+<!--  -->
+<!--  -->
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#w">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#init">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#acum">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#var">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#attr">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#i">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#n1">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#n2">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#if">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#exp">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#litCond">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#then">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#write">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://w3id.org/astbits/ontology#varA">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid1">
+	<isRuleEnabled xmlns="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isRuleEnabled>
+	<rdfs:comment></rdfs:comment>
+	<rdfs:label>Regra_MISC_04_AcumuladorNoLaco</rdfs:label>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+	<body xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid16"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid16">
+	<rdf:rest rdf:nodeID="genid14"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid14">
+	<rdf:rest rdf:nodeID="genid12"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid12">
+	<rdf:rest rdf:nodeID="genid10"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid10">
+	<rdf:rest rdf:nodeID="genid8"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid8">
+	<rdf:rest rdf:nodeID="genid6"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid6">
+	<rdf:rest rdf:nodeID="genid4"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid4">
+	<rdf:rest rdf:nodeID="genid2"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid2">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid3"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid3">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#var"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#init"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#assignsVariable"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid2">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid4">
+	<rdf:first rdf:nodeID="genid5"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid5">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#var"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#acum"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#evaluatesVariable"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid4">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid6">
+	<rdf:first rdf:nodeID="genid7"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid7">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#acum"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#AttrNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid6">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid8">
+	<rdf:first rdf:nodeID="genid9"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid9">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#acum"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#w"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#containsNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid8">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid10">
+	<rdf:first rdf:nodeID="genid11"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid11">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</argument2>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#init"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#evaluatesToConstant"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid10">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid12">
+	<rdf:first rdf:nodeID="genid13"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid13">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#init"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#AttrNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid12">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid14">
+	<rdf:first rdf:nodeID="genid15"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid15">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#init"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#w"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#containsNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid14">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid16">
+	<rdf:first rdf:nodeID="genid17"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid17">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#w"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#WhileNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid16">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid1">
+	<head xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid18"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid18">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid19"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid19">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#Erro_InicializacaoAcumuladorNoLaco"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#w"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#demonstratesMisconception"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid18">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid20">
+	<isRuleEnabled xmlns="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isRuleEnabled>
+	<rdfs:comment></rdfs:comment>
+	<rdfs:label>Regra_MISC_03_AcumuladorNaoInicializado</rdfs:label>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+	<body xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid27"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid27">
+	<rdf:rest rdf:nodeID="genid25"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid25">
+	<rdf:rest rdf:nodeID="genid23"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid23">
+	<rdf:rest rdf:nodeID="genid21"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid21">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid22"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid22">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</argument2>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#var"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#hasInitialValue"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid21">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid23">
+	<rdf:first rdf:nodeID="genid24"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid24">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#var"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#attr"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#evaluatesVariable"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid23">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid25">
+	<rdf:first rdf:nodeID="genid26"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid26">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#var"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#attr"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#assignsVariable"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid25">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid27">
+	<rdf:first rdf:nodeID="genid28"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid28">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#attr"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#AttrNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid27">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid20">
+	<head xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid29"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid29">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid30"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid30">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#Erro_VariavelNaoInicializada"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#attr"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#demonstratesMisconception"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid29">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid31">
+	<isRuleEnabled xmlns="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isRuleEnabled>
+	<rdfs:comment></rdfs:comment>
+	<rdfs:label>Regra_MISC_12_AutoAtribuicaoRedundante</rdfs:label>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+	<body xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid38"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid38">
+	<rdf:rest rdf:nodeID="genid36"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid36">
+	<rdf:rest rdf:nodeID="genid34"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid34">
+	<rdf:rest rdf:nodeID="genid32"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid32">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid33"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid33">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</argument2>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#attr"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#isSingleOperand"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid32">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid34">
+	<rdf:first rdf:nodeID="genid35"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid35">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#var"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#attr"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#evaluatesVariable"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid34">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid36">
+	<rdf:first rdf:nodeID="genid37"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid37">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#var"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#attr"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#assignsVariable"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid36">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid38">
+	<rdf:first rdf:nodeID="genid39"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid39">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#attr"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#AttrNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid38">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid31">
+	<head xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid40"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid40">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid41"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid41">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#Erro_AutoAtribuicaoRedundante"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#attr"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#demonstratesMisconception"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid40">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid42">
+	<isRuleEnabled xmlns="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isRuleEnabled>
+	<rdfs:comment></rdfs:comment>
+	<rdfs:label>Regra_MISC_08_IfIdentico</rdfs:label>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+	<body xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid49"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid49">
+	<rdf:rest rdf:nodeID="genid47"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid47">
+	<rdf:rest rdf:nodeID="genid45"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid45">
+	<rdf:rest rdf:nodeID="genid43"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid43">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid44"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid44">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#n2"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#n1"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#hasSameStructure"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid43">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid45">
+	<rdf:first rdf:nodeID="genid46"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid46">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#n2"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#i"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#hasFalseBranch"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid45">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid47">
+	<rdf:first rdf:nodeID="genid48"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid48">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#n1"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#i"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#hasTrueBranch"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid47">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid49">
+	<rdf:first rdf:nodeID="genid50"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid50">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#i"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#IfNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid49">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid42">
+	<head xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid51"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid51">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid52"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid52">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#Erro_RamificacoesIdenticas"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#i"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#demonstratesMisconception"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid51">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid53">
+	<isRuleEnabled xmlns="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isRuleEnabled>
+	<rdfs:comment></rdfs:comment>
+	<rdfs:label>Regra_MISC_11_Hardcoding</rdfs:label>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+	<body xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid66"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid66">
+	<rdf:rest rdf:nodeID="genid64"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid64">
+	<rdf:rest rdf:nodeID="genid62"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid62">
+	<rdf:rest rdf:nodeID="genid60"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid60">
+	<rdf:rest rdf:nodeID="genid58"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid58">
+	<rdf:rest rdf:nodeID="genid56"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid56">
+	<rdf:rest rdf:nodeID="genid54"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid54">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid55"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid55">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</argument2>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#write"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#isConstant"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid54">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid56">
+	<rdf:first rdf:nodeID="genid57"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid57">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#write"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#WriteNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid56">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid58">
+	<rdf:first rdf:nodeID="genid59"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid59">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#write"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#then"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#containsNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid58">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid60">
+	<rdf:first rdf:nodeID="genid61"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid61">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#then"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#if"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#hasThenBody"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid60">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid62">
+	<rdf:first rdf:nodeID="genid63"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid63">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#litCond"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#exp"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#comparesWith"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid62">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid64">
+	<rdf:first rdf:nodeID="genid65"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid65">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#exp"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#if"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#hasCondition"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid64">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid66">
+	<rdf:first rdf:nodeID="genid67"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid67">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#if"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#IfNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid66">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid53">
+	<head xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid68"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid68">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid69"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid69">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#Erro_Hardcoding"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#if"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#demonstratesMisconception"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid68">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid70">
+	<isRuleEnabled xmlns="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isRuleEnabled>
+	<rdfs:comment></rdfs:comment>
+	<rdfs:label>Regra_MISC_10_CondicaoEstatica</rdfs:label>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+	<body xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid75"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid75">
+	<rdf:rest rdf:nodeID="genid73"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid73">
+	<rdf:rest rdf:nodeID="genid71"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid71">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid72"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid72">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</argument2>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#exp"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#isConstant"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid71">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid73">
+	<rdf:first rdf:nodeID="genid74"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid74">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#exp"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#if"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#hasCondition"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid73">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid75">
+	<rdf:first rdf:nodeID="genid76"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid76">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#if"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#IfNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid75">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid70">
+	<head xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid77"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid77">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid78"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid78">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#Erro_CondicaoEstatica"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#if"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#demonstratesMisconception"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid77">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid79">
+	<isRuleEnabled xmlns="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isRuleEnabled>
+	<rdfs:comment></rdfs:comment>
+	<rdfs:label>Regra_MISC_07_SaidaPrematuraNoLaco</rdfs:label>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+	<body xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid88"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid88">
+	<rdf:rest rdf:nodeID="genid86"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid86">
+	<rdf:rest rdf:nodeID="genid84"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid84">
+	<rdf:rest rdf:nodeID="genid82"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid82">
+	<rdf:rest rdf:nodeID="genid80"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid80">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid81"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid81">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</argument2>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#varA"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#isAccumulatorVariable"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid80">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid82">
+	<rdf:first rdf:nodeID="genid83"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid83">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#varA"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#write"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#evaluatesVariable"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid82">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid84">
+	<rdf:first rdf:nodeID="genid85"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid85">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#write"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#WriteNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid84">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid86">
+	<rdf:first rdf:nodeID="genid87"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid87">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#write"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#w"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#containsNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid86">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid88">
+	<rdf:first rdf:nodeID="genid89"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid89">
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#w"/>
+	<classPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#WhileNode"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid88">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid79">
+	<head xmlns="http://www.w3.org/2003/11/swrl#" rdf:nodeID="genid90"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid90">
+	<rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+	<rdf:first rdf:nodeID="genid91"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid91">
+	<argument2 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#Erro_SaidaPrematuraNoLaco"/>
+	<argument1 xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#w"/>
+	<propertyPredicate xmlns="http://www.w3.org/2003/11/swrl#" rdf:resource="https://w3id.org/astbits/ontology#demonstratesMisconception"/>
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+</rdf:Description>
+
+<rdf:Description rdf:nodeID="genid90">
+	<rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+</rdf:Description>
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
+</rdf:RDF>
