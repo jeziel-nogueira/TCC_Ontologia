@@ -1,0 +1,816 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+    xmlns="https://w3id.org/astbits/ontology#"
+    xml:base="https://w3id.org/astbits/ontology"
+    xmlns:astbits="https://w3id.org/astbits/ontology#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+
+  <!-- ======================================================================= -->
+  <!-- Cabeçalho da Ontologia                                                  -->
+  <!-- ======================================================================= -->
+  <owl:Ontology rdf:about="https://w3id.org/astbits/ontology">
+    <owl:versionIRI rdf:resource="https://w3id.org/astbits/ontology/1.0"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <rdfs:label xml:lang="pt">ASTBITS — Ontologia e Grafo de Conhecimento para Programação Introdutória (v1.0)</rdfs:label>
+    <rdfs:comment xml:lang="pt">Evolução formal da base ASTBITS KG v0.4 (22 KCs e 7 Áreas revisados par a par em 231 pares) para a arquitetura em camadas da especificação ASTBITS v1: Domínio (KnowledgeArea, KnowledgeComponent), Tarefa (ProgrammingProblem / Q-Matrix), Observação (CodeSubmission, ASTElement especializado para o esquema JSON do iVProg, Evidence) e Interface com Aprendiz (Student). Exclui explicitamente classes, propriedades e regras de detecção de misconceptions, preservando os princípios AST ≠ KC, Evidência ≠ Domínio e Grafo ≠ Modelo de Proficiência.</rdfs:comment>
+  </owl:Ontology>
+
+  <!-- ======================================================================= -->
+  <!-- Object Properties (Intra-Domínio v0.4 + Inversas + Inter-Camadas v1.0)  -->
+  <!-- ======================================================================= -->
+
+  <!-- Camada 1: Relações de Domínio (preservadas da v0.4) -->
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#belongsToArea">
+    <rdfs:label xml:lang="pt">pertence à área</rdfs:label>
+    <rdfs:comment xml:lang="pt">Associa um Componente de Conhecimento à sua Área de Conhecimento temática.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/astbits/ontology#hasKnowledgeComponent"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#hasKnowledgeComponent">
+    <rdfs:label xml:lang="pt">possui componente de conhecimento</rdfs:label>
+    <rdfs:comment xml:lang="pt">Propriedade inversa de belongsToArea: lista os KCs agrupados em uma Área de Conhecimento.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/astbits/ontology#belongsToArea"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#hasPrerequisite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="pt">tem pré-requisito</rdfs:label>
+    <rdfs:comment xml:lang="pt">Relação epistemológica: o objeto representa conhecimento antecedente necessário para a compreensão adequada do sujeito. Propriedade transitiva.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/astbits/ontology#isPrerequisiteOf"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#isPrerequisiteOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="pt">é pré-requisito de</rdfs:label>
+    <rdfs:comment xml:lang="pt">Propriedade inversa e transitiva de hasPrerequisite.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/astbits/ontology#hasPrerequisite"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#uses">
+    <rdfs:label xml:lang="pt">utiliza</rdfs:label>
+    <rdfs:comment xml:lang="pt">Relação epistemológica/operacional: o sujeito emprega o objeto em sua manifestação ou operação, sem implicar necessariamente precedência pedagógica. Não transitiva.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#specializes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="pt">especializa</rdfs:label>
+    <rdfs:comment xml:lang="pt">Relação taxonômica entre KCs: o sujeito é uma forma mais específica do objeto. Propriedade transitiva.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/astbits/ontology#isSpecializedBy"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#isSpecializedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="pt">é especializado por</rdfs:label>
+    <rdfs:comment xml:lang="pt">Propriedade inversa e transitiva de specializes.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/astbits/ontology#specializes"/>
+  </owl:ObjectProperty>
+
+  <!-- Camadas 2, 3 e 4: Relações entre Tarefa, Observação e Aprendiz -->
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#requiresKC">
+    <rdfs:label xml:lang="pt">requer KC</rdfs:label>
+    <rdfs:comment xml:lang="pt">Liga um Problema de Programação aos Componentes de Conhecimento exigidos para sua resolução (compatível com Q-Matrix).</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#ProgrammingProblem"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#makesSubmission">
+    <rdfs:label xml:lang="pt">realiza submissão</rdfs:label>
+    <rdfs:comment xml:lang="pt">Vincula um Estudante a uma Submissão de Código produzida no ambiente de ensino.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#Student"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#CodeSubmission"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#solves">
+    <rdfs:label xml:lang="pt">endereça o problema</rdfs:label>
+    <rdfs:comment xml:lang="pt">Associa uma Submissão de Código ao Problema de Programação alvo (sem implicar correção funcional).</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#CodeSubmission"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#ProgrammingProblem"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#containsASTElement">
+    <rdfs:label xml:lang="pt">contém elemento AST</rdfs:label>
+    <rdfs:comment xml:lang="pt">Relação de composição estrutural entre uma Submissão de Código e os nós da sua Árvore de Sintaxe Abstrata.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#CodeSubmission"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#generatesEvidence">
+    <rdfs:label xml:lang="pt">gera evidência</rdfs:label>
+    <rdfs:comment xml:lang="pt">Relaciona um elemento estrutural da AST à instância de Evidência extraída a partir dele.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#providesEvidenceFor">
+    <rdfs:label xml:lang="pt">fornece evidência para</rdfs:label>
+    <rdfs:comment xml:lang="pt">Conecta uma Evidência estrutural ao Componente de Conhecimento ao qual ela oferece suporte observacional (não implica domínio).</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/astbits/ontology#hasEvidence"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#hasEvidence">
+    <rdfs:label xml:lang="pt">possui evidência</rdfs:label>
+    <rdfs:comment xml:lang="pt">Propriedade inversa de providesEvidenceFor.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/astbits/ontology#providesEvidenceFor"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/astbits/ontology#derivedFrom">
+    <rdfs:label xml:lang="pt">deriva da submissão</rdfs:label>
+    <rdfs:comment xml:lang="pt">Garante rastreabilidade ligando uma Evidência diretamente à Submissão de Código de origem.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <rdfs:range rdf:resource="https://w3id.org/astbits/ontology#CodeSubmission"/>
+  </owl:ObjectProperty>
+
+  <!-- ======================================================================= -->
+  <!-- Data Properties                                                         -->
+  <!-- ======================================================================= -->
+  <owl:DatatypeProperty rdf:about="https://w3id.org/astbits/ontology#kcId">
+    <rdfs:label xml:lang="pt">identificador do KC</rdfs:label>
+    <rdfs:comment xml:lang="pt">Código estável do Componente de Conhecimento para integração com Q-Matrix e Student Modeling.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/astbits/ontology#genericHint">
+    <rdfs:label xml:lang="pt">hint genérica</rdfs:label>
+    <rdfs:comment xml:lang="pt">Orientação conceitual breve associada ao Componente de Conhecimento.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/astbits/ontology#astObservability">
+    <rdfs:label xml:lang="pt">observabilidade na AST</rdfs:label>
+    <rdfs:comment xml:lang="pt">Classificação do grau de observabilidade estrutural do KC via AST: direta, direta/indireta, indireta ou baixa.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/astbits/ontology#astNodeType">
+    <rdfs:label xml:lang="pt">tipo do nó AST no iVProg</rdfs:label>
+    <rdfs:comment xml:lang="pt">Chave sintática correspondente no esquema JSON do iVProg (ex.: if, while, for, attr, read, write, vars, exp, functions).</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/astbits/ontology#evidenceType">
+    <rdfs:label xml:lang="pt">tipo da evidência</rdfs:label>
+    <rdfs:comment xml:lang="pt">Indica se a evidência gerada pelo elemento AST é direta ou indireta.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/astbits/ontology#occurrenceCount">
+    <rdfs:label xml:lang="pt">contagem de ocorrências</rdfs:label>
+    <rdfs:comment xml:lang="pt">Número de ocorrências do padrão estrutural associadas a esta evidência na submissão.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+
+  <!-- ======================================================================= -->
+  <!-- Classes (Arquitetura em 4 Camadas + Taxonomia AST do iVProg)            -->
+  <!-- ======================================================================= -->
+
+  <!-- Camada 1: Domínio -->
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#KnowledgeArea">
+    <rdfs:label xml:lang="pt">Área de Conhecimento</rdfs:label>
+    <rdfs:comment xml:lang="pt">Agrupamento pedagógico-temático de Componentes de Conhecimento.</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#KnowledgeComponent">
+    <rdfs:label xml:lang="pt">Componente de Conhecimento</rdfs:label>
+    <rdfs:comment xml:lang="pt">Unidade atômica de conceito ou habilidade do domínio de programação introdutória (CS1).</rdfs:comment>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://w3id.org/astbits/ontology#belongsToArea"/>
+        <owl:someValuesFrom rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+
+  <!-- Camada 2: Tarefa -->
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#ProgrammingProblem">
+    <rdfs:label xml:lang="pt">Problema de Programação</rdfs:label>
+    <rdfs:comment xml:lang="pt">Exercício ou atividade de programação associada a um conjunto de KCs requeridos (Q-Matrix).</rdfs:comment>
+  </owl:Class>
+
+  <!-- Camada 3: Observação -->
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#CodeSubmission">
+    <rdfs:label xml:lang="pt">Submissão de Código</rdfs:label>
+    <rdfs:comment xml:lang="pt">Solução submetida por um estudante (ex.: payload JSON serializado pelo iVProg no Moodle/iAssign).</rdfs:comment>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://w3id.org/astbits/ontology#solves"/>
+        <owl:someValuesFrom rdf:resource="https://w3id.org/astbits/ontology#ProgrammingProblem"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#Evidence">
+    <rdfs:label xml:lang="pt">Evidência Estrutural</rdfs:label>
+    <rdfs:comment xml:lang="pt">Evidência observacional extraída de um elemento AST vinculada a um KC e a uma submissão, sem afirmar domínio conceitual.</rdfs:comment>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://w3id.org/astbits/ontology#providesEvidenceFor"/>
+        <owl:someValuesFrom rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://w3id.org/astbits/ontology#derivedFrom"/>
+        <owl:someValuesFrom rdf:resource="https://w3id.org/astbits/ontology#CodeSubmission"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#ASTElement">
+    <rdfs:label xml:lang="pt">Elemento da AST</rdfs:label>
+    <rdfs:comment xml:lang="pt">Construto sintático extraído da Árvore de Sintaxe Abstrata (AST) de uma submissão de código.</rdfs:comment>
+  </owl:Class>
+
+  <!-- Subclasses de ASTElement (alinhadas ao esquema JSON do iVProg) -->
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#FunctionNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó de Função (functions)</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#VariableDeclarationNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó de Declaração de Variável (vars)</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#ParameterNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó de Parâmetro (params)</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#AttrNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó de Atribuição (attr)</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#ExpressionNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó de Expressão (exp)</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#IfNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó Condicional (if)</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#WhileNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó de Repetição Condicional (while)</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#ForNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó de Repetição Finita (for)</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#ReadNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó de Entrada (read)</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#WriteNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó de Saída (write)</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#FunctionCallNode">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/astbits/ontology#ASTElement"/>
+    <rdfs:label xml:lang="pt">Nó de Chamada de Função</rdfs:label>
+  </owl:Class>
+
+  <!-- Camada 4: Interface com Aprendiz -->
+  <owl:Class rdf:about="https://w3id.org/astbits/ontology#Student">
+    <rdfs:label xml:lang="pt">Estudante</rdfs:label>
+    <rdfs:comment xml:lang="pt">Aprendiz que produz submissões de código; sua proficiência é estimada fora da ontologia (Student Modeling).</rdfs:comment>
+  </owl:Class>
+
+  <!-- Axiomas de Disjunção entre Classes -->
+  <rdf:Description>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#ProgrammingProblem"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#CodeSubmission"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#ASTElement"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#Evidence"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#Student"/>
+    </owl:members>
+  </rdf:Description>
+
+  <rdf:Description>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#FunctionNode"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#VariableDeclarationNode"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#ParameterNode"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#AttrNode"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#ExpressionNode"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#IfNode"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#WhileNode"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#ForNode"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#ReadNode"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#WriteNode"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#FunctionCallNode"/>
+    </owl:members>
+  </rdf:Description>
+
+  <!-- ======================================================================= -->
+  <!-- Indivíduos da Camada 1: 7 Áreas de Conhecimento (preservadas da v0.4)   -->
+  <!-- ======================================================================= -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AREA_ALG">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+    <rdfs:label xml:lang="pt">Algoritmos</rdfs:label>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AREA_DE">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+    <rdfs:label xml:lang="pt">Dados e Expressões</rdfs:label>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AREA_CF">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+    <rdfs:label xml:lang="pt">Controle de Fluxo</rdfs:label>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AREA_ES">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+    <rdfs:label xml:lang="pt">Entrada e Saída</rdfs:label>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AREA_MOD">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+    <rdfs:label xml:lang="pt">Modularização</rdfs:label>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AREA_ED">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+    <rdfs:label xml:lang="pt">Estruturas de Dados</rdfs:label>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AREA_REC">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeArea"/>
+    <rdfs:label xml:lang="pt">Recursão</rdfs:label>
+  </owl:NamedIndividual>
+
+  <!-- ======================================================================= -->
+  <!-- Indivíduos da Camada 1: 22 KCs (relações 100% fiéis à v0.4 revisada)    -->
+  <!-- ======================================================================= -->
+
+  <!-- Algoritmos -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_ALG_01">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Conceito de algoritmo</rdfs:label>
+    <rdfs:comment xml:lang="pt">Compreensão de um algoritmo como sequência finita, ordenada e não ambígua de instruções voltada à resolução de um problema.</rdfs:comment>
+    <astbits:kcId>KC_ALG_01</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ALG"/>
+    <astbits:astObservability>baixa</astbits:astObservability>
+    <astbits:genericHint>Organize a solução em uma sequência finita e ordenada de passos claros desde a entrada até o resultado esperado.</astbits:genericHint>
+  </owl:NamedIndividual>
+
+  <!-- Dados e Expressões -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_DE_01">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Variável</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de declarar, nomear e referenciar uma posição simbólica de memória para armazenar e recuperar dados.</rdfs:comment>
+    <astbits:kcId>KC_DE_01</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_DE"/>
+    <astbits:astObservability>direta</astbits:astObservability>
+    <astbits:genericHint>Declare variáveis com identificadores claros para armazenar os valores manipulados ao longo do programa.</astbits:genericHint>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_02"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_DE_02">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Tipo de dado</rdfs:label>
+    <rdfs:comment xml:lang="pt">Compreensão das categorias de valores (inteiro, real, booleano, texto) e das operações compatíveis com cada tipo.</rdfs:comment>
+    <astbits:kcId>KC_DE_02</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_DE"/>
+    <astbits:astObservability>indireta</astbits:astObservability>
+    <astbits:genericHint>Escolha o tipo de dado compatível com a natureza dos valores e operações exigidos pelo problema.</astbits:genericHint>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_DE_03">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Expressão</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de combinar literais, variáveis e operadores aritméticos, relacionais ou lógicos para produzir um valor.</rdfs:comment>
+    <astbits:kcId>KC_DE_03</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_DE"/>
+    <astbits:astObservability>direta</astbits:astObservability>
+    <astbits:genericHint>Combine variáveis, literais e operadores adequados para formar expressões matemáticas ou lógicas bem construídas.</astbits:genericHint>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_01"/>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_02"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_DE_04">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Avaliação de expressão</rdfs:label>
+    <rdfs:comment xml:lang="pt">Compreensão do processo de redução de uma expressão a um valor final respeitando precedência e semântica dos operadores.</rdfs:comment>
+    <astbits:kcId>KC_DE_04</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_DE"/>
+    <astbits:astObservability>indireta</astbits:astObservability>
+    <astbits:genericHint>Verifique a ordem de precedência dos operadores e use parênteses quando necessário para garantir o resultado esperado.</astbits:genericHint>
+    <astbits:hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_02"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_DE_05">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Atribuição</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de associar ou atualizar o valor armazenado em uma variável com o resultado de uma expressão.</rdfs:comment>
+    <astbits:kcId>KC_DE_05</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_DE"/>
+    <astbits:astObservability>direta</astbits:astObservability>
+    <astbits:genericHint>Utilize comandos de atribuição para guardar ou atualizar o resultado de uma expressão em uma variável.</astbits:genericHint>
+    <astbits:hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_DE_01"/>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+  </owl:NamedIndividual>
+
+  <!-- Controle de Fluxo -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_CF_01">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Estado do programa</rdfs:label>
+    <rdfs:comment xml:lang="pt">Compreensão de que a configuração de valores em memória evolui passo a passo conforme comandos modificam variáveis.</rdfs:comment>
+    <astbits:kcId>KC_CF_01</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_CF"/>
+    <astbits:astObservability>indireta</astbits:astObservability>
+    <astbits:genericHint>Acompanhe como o valor de cada variável se altera a cada instrução executada no algoritmo.</astbits:genericHint>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_01"/>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_05"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_CF_02">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Fluxo de controle</rdfs:label>
+    <rdfs:comment xml:lang="pt">Compreensão da ordem de execução das instruções (sequencial, condicional e iterativa) ao longo do programa.</rdfs:comment>
+    <astbits:kcId>KC_CF_02</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_CF"/>
+    <astbits:astObservability>indireta</astbits:astObservability>
+    <astbits:genericHint>Estruture a sequência de comandos e os desvios de execução de acordo com os caminhos possíveis do problema.</astbits:genericHint>
+    <astbits:hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_ALG_01"/>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_CF_01"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_CF_03">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Condicional</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de ramificar o fluxo de execução com base na avaliação booleana de uma condição lógica.</rdfs:comment>
+    <astbits:kcId>KC_CF_03</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_CF"/>
+    <astbits:astObservability>direta</astbits:astObservability>
+    <astbits:genericHint>Use estruturas condicionais (Se/Senão) para executar blocos distintos conforme o resultado lógico de uma condição.</astbits:genericHint>
+    <astbits:hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_CF_02"/>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_CF_04">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Iteração</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de repetir a execução de um bloco de instruções controlada por condição ou contador finito.</rdfs:comment>
+    <astbits:kcId>KC_CF_04</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_CF"/>
+    <astbits:astObservability>direta</astbits:astObservability>
+    <astbits:genericHint>Utilize estruturas de repetição (Enquanto ou Para) quando um conjunto de instruções precisar ser executado múltiplas vezes.</astbits:genericHint>
+    <astbits:hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_CF_02"/>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+  </owl:NamedIndividual>
+
+  <!-- Entrada e Saída -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_ES_01">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Entrada básica</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de obter dados externos do usuário ou ambiente e armazená-los em variáveis.</rdfs:comment>
+    <astbits:kcId>KC_ES_01</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ES"/>
+    <astbits:astObservability>direta/indireta</astbits:astObservability>
+    <astbits:genericHint>Use comandos de leitura para receber os dados de entrada necessários e armazená-los nas variáveis correspondentes.</astbits:genericHint>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_ES_02">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Saída básica</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de apresentar resultados computados pelo programa ao usuário ou ambiente externo.</rdfs:comment>
+    <astbits:kcId>KC_ES_02</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ES"/>
+    <astbits:astObservability>direta/indireta</astbits:astObservability>
+    <astbits:genericHint>Use comandos de escrita para exibir claramente os resultados produzidos pelo algoritmo.</astbits:genericHint>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+  </owl:NamedIndividual>
+
+  <!-- Modularização -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_MOD_01">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Função</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de encapsular um conjunto coeso de instruções em uma sub-rotina nomeada e reutilizável.</rdfs:comment>
+    <astbits:kcId>KC_MOD_01</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_MOD"/>
+    <astbits:astObservability>direta</astbits:astObservability>
+    <astbits:genericHint>Agrupe tarefas bem definidas em funções reutilizáveis com nome e tipo de retorno apropriados.</astbits:genericHint>
+    <astbits:hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_ALG_01"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_MOD_02">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Parâmetro</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de parametrizar uma função definindo entradas formais para operar sobre diferentes dados.</rdfs:comment>
+    <astbits:kcId>KC_MOD_02</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_MOD"/>
+    <astbits:astObservability>direta</astbits:astObservability>
+    <astbits:genericHint>Defina parâmetros na assinatura da função para receber os dados necessários em cada chamada.</astbits:genericHint>
+    <astbits:hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_MOD_01"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_MOD_03">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Escopo</rdfs:label>
+    <rdfs:comment xml:lang="pt">Compreensão dos limites de visibilidade e tempo de vida de variáveis em diferentes blocos e funções.</rdfs:comment>
+    <astbits:kcId>KC_MOD_03</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_MOD"/>
+    <astbits:astObservability>indireta</astbits:astObservability>
+    <astbits:genericHint>Considere em qual função cada variável é declarada e onde ela permanece visível durante a execução.</astbits:genericHint>
+    <astbits:hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_DE_01"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_MOD_04">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Abstração</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de decompor um problema complexo em subproblemas coesos ocultando detalhes internos atrás de interfaces.</rdfs:comment>
+    <astbits:kcId>KC_MOD_04</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_MOD"/>
+    <astbits:astObservability>indireta</astbits:astObservability>
+    <astbits:genericHint>Divida o problema em subtarefas menores e independentes, isolando cada responsabilidade em uma abstração clara.</astbits:genericHint>
+    <astbits:uses rdf:resource="https://w3id.org/astbits/ontology#KC_MOD_01"/>
+  </owl:NamedIndividual>
+
+  <!-- Estruturas de Dados -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_ED_01">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Sequência</rdfs:label>
+    <rdfs:comment xml:lang="pt">Compreensão de uma coleção ordenada de elementos acessíveis segundo uma organização posicional.</rdfs:comment>
+    <astbits:kcId>KC_ED_01</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ED"/>
+    <astbits:astObservability>indireta</astbits:astObservability>
+    <astbits:genericHint>Considere como os elementos são organizados em ordem posicional dentro de uma coleção sequencial.</astbits:genericHint>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_ED_02">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Array/Lista</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de declarar e manipular coleções indexadas de elementos em memória por meio de índices.</rdfs:comment>
+    <astbits:kcId>KC_ED_02</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ED"/>
+    <astbits:astObservability>direta</astbits:astObservability>
+    <astbits:genericHint>Utilize vetores ou listas com índices válidos para armazenar e percorrer conjuntos homogêneos de valores.</astbits:genericHint>
+    <astbits:specializes rdf:resource="https://w3id.org/astbits/ontology#KC_ED_01"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_ED_03">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">String</rdfs:label>
+    <rdfs:comment xml:lang="pt">Compreensão e manipulação de cadeias ordenadas de caracteres como dados textuais.</rdfs:comment>
+    <astbits:kcId>KC_ED_03</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ED"/>
+    <astbits:astObservability>direta/indireta</astbits:astObservability>
+    <astbits:genericHint>Trate textos como sequências ordenadas de caracteres utilizando variáveis e operações do tipo string.</astbits:genericHint>
+    <astbits:specializes rdf:resource="https://w3id.org/astbits/ontology#KC_ED_01"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_ED_04">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Pilha</rdfs:label>
+    <rdfs:comment xml:lang="pt">Compreensão da abstração linear de dados regida pela disciplina LIFO (Last-In, First-Out).</rdfs:comment>
+    <astbits:kcId>KC_ED_04</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ED"/>
+    <astbits:astObservability>indireta</astbits:astObservability>
+    <astbits:genericHint>Em uma pilha, o último elemento inserido no topo é sempre o primeiro a ser removido (LIFO).</astbits:genericHint>
+    <astbits:specializes rdf:resource="https://w3id.org/astbits/ontology#KC_ED_01"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_ED_05">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Fila</rdfs:label>
+    <rdfs:comment xml:lang="pt">Compreensão da abstração linear de dados regida pela disciplina FIFO (First-In, First-Out).</rdfs:comment>
+    <astbits:kcId>KC_ED_05</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_ED"/>
+    <astbits:astObservability>indireta</astbits:astObservability>
+    <astbits:genericHint>Em uma fila, o primeiro elemento inserido no início é sempre o primeiro a ser atendido e removido (FIFO).</astbits:genericHint>
+    <astbits:specializes rdf:resource="https://w3id.org/astbits/ontology#KC_ED_01"/>
+  </owl:NamedIndividual>
+
+  <!-- Recursão -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#KC_REC_01">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#KnowledgeComponent"/>
+    <rdfs:label xml:lang="pt">Recursão</rdfs:label>
+    <rdfs:comment xml:lang="pt">Capacidade de definir uma solução por auto-chamada de função sobre subproblemas menores com caso-base de parada.</rdfs:comment>
+    <astbits:kcId>KC_REC_01</astbits:kcId>
+    <astbits:belongsToArea rdf:resource="https://w3id.org/astbits/ontology#AREA_REC"/>
+    <astbits:astObservability>direta</astbits:astObservability>
+    <astbits:genericHint>Defina um caso-base condicional de parada e uma chamada recursiva que reduza o problema a cada passo.</astbits:genericHint>
+    <astbits:hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_CF_03"/>
+    <astbits:hasPrerequisite rdf:resource="https://w3id.org/astbits/ontology#KC_MOD_01"/>
+  </owl:NamedIndividual>
+
+  <!-- Axiomas owl:AllDifferent para Áreas e KCs -->
+  <rdf:Description>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_ALG"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_DE"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_CF"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_ES"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_MOD"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_ED"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#AREA_REC"/>
+    </owl:distinctMembers>
+  </rdf:Description>
+
+  <rdf:Description>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:parseType="Collection">
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ALG_01"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_DE_01"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_DE_02"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_DE_03"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_DE_04"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_DE_05"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_CF_01"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_CF_02"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_CF_03"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_CF_04"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ES_01"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ES_02"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_MOD_01"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_MOD_02"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_MOD_03"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_MOD_04"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ED_01"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ED_02"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ED_03"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ED_04"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_ED_05"/>
+      <rdf:Description rdf:about="https://w3id.org/astbits/ontology#KC_REC_01"/>
+    </owl:distinctMembers>
+  </rdf:Description>
+
+  <!-- ======================================================================= -->
+  <!-- Instâncias de Prova de Conceito (PoC) — Derivadas de ivprog_ast_schema  -->
+  <!-- ======================================================================= -->
+
+  <!-- Camada 2: Exercício (Q-Matrix) -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#Problema_MediaNota">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#ProgrammingProblem"/>
+    <rdfs:label xml:lang="pt">Problema: Verificação de Nota (PoC iVProg)</rdfs:label>
+    <rdfs:comment xml:lang="pt">Exercício introdutório de leitura de nota, cálculo/atribuição e exibição condicional (nota maior que 7).</rdfs:comment>
+    <astbits:requiresKC rdf:resource="https://w3id.org/astbits/ontology#KC_DE_01"/>
+    <astbits:requiresKC rdf:resource="https://w3id.org/astbits/ontology#KC_DE_02"/>
+    <astbits:requiresKC rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+    <astbits:requiresKC rdf:resource="https://w3id.org/astbits/ontology#KC_DE_05"/>
+    <astbits:requiresKC rdf:resource="https://w3id.org/astbits/ontology#KC_CF_03"/>
+    <astbits:requiresKC rdf:resource="https://w3id.org/astbits/ontology#KC_ES_01"/>
+    <astbits:requiresKC rdf:resource="https://w3id.org/astbits/ontology#KC_ES_02"/>
+  </owl:NamedIndividual>
+
+  <!-- Camada 4: Estudante -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#Estudante_01">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#Student"/>
+    <rdfs:label xml:lang="pt">Estudante 01 (PoC)</rdfs:label>
+    <astbits:makesSubmission rdf:resource="https://w3id.org/astbits/ontology#Submissao_01"/>
+  </owl:NamedIndividual>
+
+  <!-- Camada 3: Submissão de Código (espelhando o JSON real de ivprog_ast_schema.md) -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#Submissao_01">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#CodeSubmission"/>
+    <rdfs:label xml:lang="pt">Submissão 01 — firstProgram (iVProg)</rdfs:label>
+    <astbits:solves rdf:resource="https://w3id.org/astbits/ontology#Problema_MediaNota"/>
+    <astbits:containsASTElement rdf:resource="https://w3id.org/astbits/ontology#AST_Func_Principal"/>
+    <astbits:containsASTElement rdf:resource="https://w3id.org/astbits/ontology#AST_Var_nota"/>
+    <astbits:containsASTElement rdf:resource="https://w3id.org/astbits/ontology#AST_Read_1"/>
+    <astbits:containsASTElement rdf:resource="https://w3id.org/astbits/ontology#AST_If_2"/>
+    <astbits:containsASTElement rdf:resource="https://w3id.org/astbits/ontology#AST_Exp_nota_gt_7"/>
+    <astbits:containsASTElement rdf:resource="https://w3id.org/astbits/ontology#AST_Write_3"/>
+  </owl:NamedIndividual>
+
+  <!-- Camada 3: Nós AST da Submissão 01 -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AST_Func_Principal">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#FunctionNode"/>
+    <rdfs:label xml:lang="pt">Função Principal (isMain: true)</rdfs:label>
+    <astbits:astNodeType>functions</astbits:astNodeType>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AST_Var_nota">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#VariableDeclarationNode"/>
+    <rdfs:label xml:lang="pt">Variável var0 (nota: float)</rdfs:label>
+    <astbits:astNodeType>vars</astbits:astNodeType>
+    <astbits:generatesEvidence rdf:resource="https://w3id.org/astbits/ontology#Evid_Sub01_Variavel"/>
+    <astbits:generatesEvidence rdf:resource="https://w3id.org/astbits/ontology#Evid_Sub01_TipoDado"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AST_Read_1">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#ReadNode"/>
+    <rdfs:label xml:lang="pt">Bloco read_1 (leitura de var0)</rdfs:label>
+    <astbits:astNodeType>read</astbits:astNodeType>
+    <astbits:generatesEvidence rdf:resource="https://w3id.org/astbits/ontology#Evid_Sub01_Entrada"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AST_If_2">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#IfNode"/>
+    <rdfs:label xml:lang="pt">Bloco if_2 (condicional nota > 7)</rdfs:label>
+    <astbits:astNodeType>if</astbits:astNodeType>
+    <astbits:generatesEvidence rdf:resource="https://w3id.org/astbits/ontology#Evid_Sub01_Condicional"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AST_Exp_nota_gt_7">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#ExpressionNode"/>
+    <rdfs:label xml:lang="pt">Expressão relacional (var0 > 7)</rdfs:label>
+    <astbits:astNodeType>exp</astbits:astNodeType>
+    <astbits:generatesEvidence rdf:resource="https://w3id.org/astbits/ontology#Evid_Sub01_Expressao"/>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#AST_Write_3">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#WriteNode"/>
+    <rdfs:label xml:lang="pt">Bloco write_3 (escrita de var0)</rdfs:label>
+    <astbits:astNodeType>write</astbits:astNodeType>
+    <astbits:generatesEvidence rdf:resource="https://w3id.org/astbits/ontology#Evid_Sub01_Saida"/>
+  </owl:NamedIndividual>
+
+  <!-- Camada 3: Evidências Estruturais da Submissão 01 -->
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#Evid_Sub01_Variavel">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <rdfs:label xml:lang="pt">Evidência de Variável (Submissao_01)</rdfs:label>
+    <astbits:derivedFrom rdf:resource="https://w3id.org/astbits/ontology#Submissao_01"/>
+    <astbits:providesEvidenceFor rdf:resource="https://w3id.org/astbits/ontology#KC_DE_01"/>
+    <astbits:evidenceType>direta</astbits:evidenceType>
+    <astbits:occurrenceCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</astbits:occurrenceCount>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#Evid_Sub01_TipoDado">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <rdfs:label xml:lang="pt">Evidência de Tipo de Dado (Submissao_01)</rdfs:label>
+    <astbits:derivedFrom rdf:resource="https://w3id.org/astbits/ontology#Submissao_01"/>
+    <astbits:providesEvidenceFor rdf:resource="https://w3id.org/astbits/ontology#KC_DE_02"/>
+    <astbits:evidenceType>indireta</astbits:evidenceType>
+    <astbits:occurrenceCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</astbits:occurrenceCount>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#Evid_Sub01_Entrada">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <rdfs:label xml:lang="pt">Evidência de Entrada Básica (Submissao_01)</rdfs:label>
+    <astbits:derivedFrom rdf:resource="https://w3id.org/astbits/ontology#Submissao_01"/>
+    <astbits:providesEvidenceFor rdf:resource="https://w3id.org/astbits/ontology#KC_ES_01"/>
+    <astbits:evidenceType>direta</astbits:evidenceType>
+    <astbits:occurrenceCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</astbits:occurrenceCount>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#Evid_Sub01_Condicional">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <rdfs:label xml:lang="pt">Evidência de Condicional (Submissao_01)</rdfs:label>
+    <astbits:derivedFrom rdf:resource="https://w3id.org/astbits/ontology#Submissao_01"/>
+    <astbits:providesEvidenceFor rdf:resource="https://w3id.org/astbits/ontology#KC_CF_03"/>
+    <astbits:evidenceType>direta</astbits:evidenceType>
+    <astbits:occurrenceCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</astbits:occurrenceCount>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#Evid_Sub01_Expressao">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <rdfs:label xml:lang="pt">Evidência de Expressão (Submissao_01)</rdfs:label>
+    <astbits:derivedFrom rdf:resource="https://w3id.org/astbits/ontology#Submissao_01"/>
+    <astbits:providesEvidenceFor rdf:resource="https://w3id.org/astbits/ontology#KC_DE_03"/>
+    <astbits:evidenceType>direta</astbits:evidenceType>
+    <astbits:occurrenceCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</astbits:occurrenceCount>
+  </owl:NamedIndividual>
+
+  <owl:NamedIndividual rdf:about="https://w3id.org/astbits/ontology#Evid_Sub01_Saida">
+    <rdf:type rdf:resource="https://w3id.org/astbits/ontology#Evidence"/>
+    <rdfs:label xml:lang="pt">Evidência de Saída Básica (Submissao_01)</rdfs:label>
+    <astbits:derivedFrom rdf:resource="https://w3id.org/astbits/ontology#Submissao_01"/>
+    <astbits:providesEvidenceFor rdf:resource="https://w3id.org/astbits/ontology#KC_ES_02"/>
+    <astbits:evidenceType>direta</astbits:evidenceType>
+    <astbits:occurrenceCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</astbits:occurrenceCount>
+  </owl:NamedIndividual>
+
+</rdf:RDF>

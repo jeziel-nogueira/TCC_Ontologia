@@ -1,38 +1,79 @@
-# Visão Geral da Arquitetura: A Integração da Ontologia ASTBITS
+# Visão Geral da Arquitetura: Integração da Ontologia ASTBITS no Ecossistema
 
-Este documento descreve o fluxo de ponta a ponta (Pipeline) do ecossistema de avaliação, evidenciando como a Ontologia ASTBITS (referenciada como o "Bloco Verde" do metamodelo) interage com as demais camadas de software, como o iVProg, o Moodle e o Parser/Extrator de dados.
-
----
-
-## O Pipeline de Integração (Passo a Passo)
-
-### 1. O Frontend (iVProg e Moodle)
-O fluxo se inicia quando o aluno interage com o ambiente visual iVProg dentro do Moodle (via módulo iAssign). O estudante constrói a resolução de um problema manipulando blocos lógicos. Ao submeter a resposta, o iVProg serializa a estrutura em um arquivo JSON (que representa a Árvore de Sintaxe Abstrata - AST) e a salva no banco de dados do Moodle.
-
-### 2. A Ingestão de Dados (O Parser / Extrator)
-A ponte técnica entre o banco de dados do Moodle e a Ontologia é realizada por um script de *Parser* externo (desenvolvido em Python ou Java, no contexto do projeto Rubio). 
-O papel desta aplicação é duplo:
-1. Extrair o JSON gerado pelo iVProg.
-2. Utilizar uma API semântica (como `Owlready2` ou `Apache Jena`) para instanciar, dinamicamente, os elementos do JSON como **Indivíduos** dentro do arquivo `.owl` da Ontologia ASTBITS. 
-
-### 3. O Raciocínio Lógico (A Atuação da Ontologia ASTBITS)
-Com a ontologia povoada pelos dados estruturais do código do aluno, entra em cena o motor de inferência (Reasoner, como o Drools ou Pellet). 
-É nesta etapa que o modelo semântico desempenha o seu papel arquitetural: **ele atua como o repositório formal de regras lógicas**. 
-Através das regras **SWRL** pré-definidas na ontologia, o Reasoner cruza as instâncias sintáticas e deduz relações lógicas independentes. Por exemplo, ao identificar um indivíduo do tipo `IfNode` que avalia uma condição imutável, o motor infere autonomamente a propriedade `demonstratesMisconception`.
-
-### 4. Consultas SPARQL (Tratamento de Omissões)
-Para cenários que dependem da identificação de "ausência" de estruturas algorítmicas (exemplo: um laço *while* no qual o aluno esqueceu de incluir a atualização da variável, gerando um Loop Infinito), a limitação da Hipótese do Mundo Aberto (OWA) da sintaxe SWRL impede a dedução direta. 
-Nestas situações, a infraestrutura contorna a limitação consultando a ontologia por meio de **SPARQL**. O script externo realiza consultas estruturadas para encontrar anomalias por omissão (*Negation As Failure*), operando de forma complementar à ontologia.
-
-### 5. Retorno Pedagógico (Feedback no Moodle)
-Após a inferência das regras SWRL e as consultas SPARQL, o *Parser* consolida a lista de erros conceituais (*misconceptions*) devidamente comprovados pela estrutura da ontologia. O sistema backend então traduz essas ocorrências em mensagens de *feedback* pedagógico, devolvendo-as ao Moodle/iAssign para exibição visual ao aluno.
+Este documento apresenta a arquitetura conceitual de ponta a ponta do ecossistema **ASTBITS**, destacando o papel exato da **Ontologia / Grafo de Conhecimento ASTBITS (o "Bloco Verde")** — escopo deste TCC — e sua interface com os demais componentes externos do ambiente de ensino (iVProg, Moodle/iAssign, Parser, Q-Matrix e *Student Modeling*).
 
 ---
 
-## Considerações sobre a Arquitetura e Manutenibilidade
+## 1. Arquitetura Conceitual em Quatro Camadas
 
-O principal benefício estrutural desta arquitetura é a **Separação de Responsabilidades (Separation of Concerns)**. 
+Em consonância com a especificação formal **ASTBITS v1**, a arquitetura separa estritamente a representação semântica do conhecimento da estimação de proficiência e do feedback adaptativo:
 
-Sem o uso de um Grafo de Conhecimento, toda a lógica de diagnóstico pedagógico precisaria ser codificada de forma imperativa (através de extensas cadeias de condicionais em código-fonte) diretamente no script do Parser, criando um acoplamento indesejado e dificultando a manutenção em longo prazo.
+```text
+┌───────────────────────────┐            ┌───────────────────────────┐
+│   CAMADA 2 — TAREFA       │            │  CAMADA 3 — OBSERVAÇÃO    │
+│   ProgrammingProblem      │            │  Student → CodeSubmission │
+│          │ requiresKC     │            │     │ containsASTElement  │
+│          ▼                │            │     ▼                     │
+│       Q-Matrix            │            │  ASTElement (iVProg JSON) │
+│   (KCs requeridos)        │            │     │ generatesEvidence   │
+│          │                │            │     ▼                     │
+│          │                │            │  Evidence                 │
+│          │                │            │     │ providesEvidenceFor │
+└──────────┼────────────────┘            └─────┼─────────────────────┘
+           │                                   │
+           └───────────────┬───────────────────┘
+                           ▼
+        ┌─────────────────────────────────────────┐
+        │   CAMADA 1 — DOMÍNIO (FOCO DO TCC)      │
+        │   Ontologia / Grafo ASTBITS v1.0        │
+        │   KnowledgeArea ↔ KnowledgeComponent    │
+        │   (hasPrerequisite / uses / specializes)│
+        └──────────────────┬──────────────────────┘
+                           │  Evidências estruturadas por KC
+                           │  + Grafo de relações pedagógicas
+                           ▼
+        ┌─────────────────────────────────────────┐
+        │   CAMADA 4 — APRENDIZ (EXTERNO AO TCC)  │
+        │   Student Modeling / Knowledge Tracing  │
+        │   P(Mastery_{s,k} | E_1, ..., E_n)      │
+        └──────────────────┬──────────────────────┘
+                           ▼
+        ┌─────────────────────────────────────────┐
+        │   Orientação Contextual Adaptativa      │
+        │   (Moodle / iAssign — Futuro)           │
+        └─────────────────────────────────────────┘
+```
 
-Ao centralizar as definições de domínio na Ontologia ASTBITS (o "Bloco Verde"), o ecossistema garante que a abstração teórica sobre "o que constitui um erro conceitual de programação" seja operada de forma declarativa e independente da infraestrutura de transporte de dados. O Parser foca unicamente na orquestração dos dados, enquanto a Ontologia encapsula o modelo pedagógico e estrutural de avaliação.
+---
+
+## 2. Papel de Cada Componente no Pipeline
+
+1. **Q-Matrix / Definição de Tarefa (`ProgrammingProblem → requiresKC`):**
+   * *Pergunta que responde:* **"Quais conhecimentos este problema deveria mobilizar?"**
+   * Mapeia cada exercício a um conjunto de KCs esperados ($Q_{p,k} \in \{0,1\}$).
+
+2. **Ambiente Visual e Extração AST (iVProg + Moodle/iAssign + Parser externo):**
+   * *Pergunta que responde:* **"Quais estruturas computacionais aparecem na solução produzida?"**
+   * O aluno constrói a solução em blocos no iVProg, que serializa a AST em JSON na tabela `mdl_iassign_submission` (`answer`). Um parser externo (fora do escopo deste TCC, previsto em trabalhos futuros) instancia `CodeSubmission` e os respectivos nós `ASTElement` no grafo.
+
+3. **Camada de Evidências (`ASTElement → generatesEvidence → Evidence → providesEvidenceFor → KC`):**
+   * *Pergunta que responde:* **"Quais evidências relacionadas aos KCs podem ser extraídas dessa solução?"**
+   * Media formalmente a ponte entre sintaxe e conceito pedagógico, registrando o tipo de evidência (`direta` ou `indireta`) e a contagem de ocorrências, sem afirmar domínio conceitual.
+
+4. **Ontologia / Grafo de Conhecimento ASTBITS (Núcleo deste TCC):**
+   * *Pergunta que responde:* **"Como esses conhecimentos estão conceitual e pedagogicamente relacionados?"**
+   * Centraliza de forma declarativa (OWL 2) os 22 KCs, suas 7 Áreas de Conhecimento, as relações epistemológicas (`hasPrerequisite`, `uses`, `specializes`), os requisitos dos problemas e a rastreabilidade das evidências estruturais, permitindo raciocínio lógico (HermiT/Pellet) e consultas semânticas (DL Query / SPARQL).
+
+5. **Student Modeling / Knowledge Tracing e Orientação Adaptativa (Externos ao TCC):**
+   * *Pergunta que respondem:* **"Considerando evidências acumuladas, histórico e resultados de execução, qual é a estimativa atual de proficiência em cada KC e qual orientação oferecer?"**
+   * Consomem as evidências estruturadas e a topologia de pré-requisitos fornecidas pela ontologia para estimar proficiência e gerar intervenções pedagógicas no Moodle.
+
+---
+
+## 3. Separação de Responsabilidades e Benefícios de Engenharia
+
+A adoção da Ontologia ASTBITS como camada semântica independente garante três propriedades arquiteturais fundamentais:
+
+* **Desacoplamento entre Domínio e Linguagem:** A Camada 1 (`KnowledgeComponent` e `KnowledgeArea`) é agnóstica de linguagem; apenas a especialização de `ASTElement` é adaptada ao esquema JSON do iVProg, permitindo futura extensão para Python, C ou Java sem reescrever o modelo pedagógico.
+* **Rigidez Conceitual (Princípios ASTBITS v1):** Impede equívocos clássicos em sistemas tutores, preservando `AST ≠ KC`, `Evidência de KC ≠ Domínio do KC` e `Grafo de Conhecimento ≠ Modelo de Proficiência`.
+* **Manutenibilidade Declarativa:** Em vez de embutir pré-requisitos curriculares e mapeamentos em código imperativo do parser, o conhecimento de domínio fica formalizado, auditável por *Reasoners* e consultável via padrões abertos W3C (OWL/SPARQL).
