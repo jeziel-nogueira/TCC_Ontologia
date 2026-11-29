@@ -1,0 +1,17 @@
+# Obsidian local workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python / Temporary files
+__pycache__/
+*.py[cod]
+*.tmp
+*.bak
+
+# Oversized local PDF (>100MB GitHub limit; DOI registered in docs)
+01_Fundamentacao_Teorica/Artigos/A Survey on Feedback Types in Automated Programming Assessment Systems.pdf
