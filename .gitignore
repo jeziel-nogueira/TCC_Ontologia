@@ -2,6 +2,9 @@
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 
+# Third-party reference PDFs & unpublished thesis excerpts (kept locally only)
+01_Fundamentacao_Teorica/Artigos/
+
 # OS / Editor
 .DS_Store
 Thumbs.db
@@ -12,6 +15,3 @@ __pycache__/
 *.py[cod]
 *.tmp
 *.bak
-
-# Oversized local PDF (>100MB GitHub limit; DOI registered in docs)
-01_Fundamentacao_Teorica/Artigos/A Survey on Feedback Types in Automated Programming Assessment Systems.pdf

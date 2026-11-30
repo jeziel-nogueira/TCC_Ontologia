@@ -13,22 +13,24 @@ Este documento reúne o protocolo de avaliação da Ontologia **`ASTBITS_KG_v1_0
 2. Selecionar `Reasoner → HermiT` e executar `Reasoner → Start reasoner` (`Ctrl+R`).
 3. **Achado de depuração OWL 2 (registrado no ciclo de validação):** Na primeira execução do HermiT, o raciocinador acusou inconsistência herdada da versão preliminar `v0.4` devido ao conflito de datatypes entre `astbits:genericHint` (`rdfs:range xsd:string`) e os literais anotados com `xml:lang="pt"` (tipados em OWL 2 como `rdf:langString`, disjunto de `xsd:string`). Após a remoção da tag `xml:lang="pt"` nos 22 literais de `genericHint` (mantendo-a apenas em propriedades de anotação `rdfs:label` e `rdfs:comment`), a ontologia tornou-se **100% consistente e satisfatível**.
 
-### Métricas Oficiais Verificadas no Protégé (`Ontology metrics`)
+### Métricas Oficiais Verificadas no Protégé 5.6.9 (`Ontology metrics` — HermiT 1.4.3.456 em 543 ms)
 
-| Métrica OWL | Valor Verificado |
-| :--- | :---: |
-| Total de Axiomas (*Axiom*) | **455** |
-| Axiomas Lógicos (*Logical axiom count*) | **225** |
-| Axiomas de Declaração (*Declaration axioms*) | **83** |
-| Classes (*Class count*) | **18** |
-| Propriedades de Objeto (*Object property count*) | **15** |
-| Propriedades de Dados (*Data property count*) | **6** |
-| Indivíduos (*Individual count*) | **44** |
-| Propriedades de Anotação (*Annotation property count*) | **3** |
-| Axiomas `SubClassOf` (11 subclasses AST + 4 restrições) | **15** |
-| Axiomas `DisjointClasses` (`AllDisjointClasses`) | **2** |
-| Propriedades Inversas (`InverseObjectProperties`) | **4** |
-| Propriedades Transitivas (`TransitiveObjectProperty`) | **4** |
+| Métrica OWL | Assertado | Com Inferências (`Show Inferences`) |
+| :--- | :---: | :---: |
+| Total de Axiomas (*Axiom*) | **455** | **495** |
+| Axiomas Lógicos (*Logical axiom count*) | **225** | **278** |
+| Axiomas de Declaração (*Declaration axioms*) | **83** | **83** |
+| Classes (*Class count*) | **18** | **18** |
+| Propriedades de Objeto (*Object property count*) | **15** | **15** |
+| Propriedades de Dados (*Data property count*) | **6** | **6** |
+| Indivíduos (*Individual count*) | **44** | **44** |
+| Propriedades de Anotação (*Annotation property count*) | **3** | **3** |
+| Axiomas `SubClassOf` / `DisjointClasses` | **15** / **2** | **15** / **2** |
+| Propriedades Inversas / Transitivas | **4** / **4** | **4** / **4** |
+| `ClassAssertion` / `ObjectPropertyAssertion` / `DataPropertyAssertion` | **44** / **81** / **84** | **44** / **81** / **84** |
+| `DifferentIndividuals` / `AnnotationAssertion` | **2** / **134** | **2** / **134** |
+
+> **Nota sobre SPARQL no Protégé 5.6.9:** O plugin *SPARQL Query Plugin 3.0.0* empacotado com o Protégé 5.6.9 apresenta bug conhecido (`NoClassDefFoundError: com/google/common/base/Optional`). As consultas **DL Query** foram executadas diretamente no Protégé com HermiT ativo (`fig_5_3_dl_query_cq01.png`), e as consultas **SPARQL 1.1** abaixo foram validadas programaticamente sobre a serialização RDF/XML (alternativa no Protégé: plugin *Snap SPARQL*).
 
 4. **Inferências automáticas verificadas (em destaque amarelo na aba *Individuals by class*):**
    * Em `astbits:KC_REC_01` (*Recursão*), `hasPrerequisite` infere transitivamente `KC_CF_02` e `KC_ALG_01` além dos diretos (`KC_CF_03`, `KC_MOD_01`).

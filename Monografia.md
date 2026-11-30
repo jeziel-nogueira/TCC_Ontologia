@@ -1,12 +1,12 @@
 # Engenharia da Ontologia ASTBITS: Um Grafo de Conhecimento para Representação de Domínio e Evidências Estruturais de AST no Ensino Introdutório de Programação
 
-> **Status do Manuscrito:** Primeira versão integral concluída, incluindo elementos pré-textuais (Resumo, Abstract e Lista de Abreviaturas e Siglas), Capítulos 1 a 6, Referências (ABNT) e Glossário. Pontos sugeridos para inserção das capturas do Protégé encontram-se sinalizados no Capítulo 5.
+> **Status do Manuscrito:** Primeira versão integral concluída e ilustrada (elementos pré-textuais, Capítulos 1 a 6 com Figuras 4.1, 4.2, 5.1, 5.2 e 5.3 vinculadas, Referências ABNT e Glossário).
 
 ---
 
 ## Resumo
 
-O ensino introdutório de programação (CS1) enfrenta desafios persistentes relacionados à construção de modelos mentais algorítmicos, frequentemente agravados pelo *gap* semântico entre as Árvores de Sintaxe Abstrata (ASTs) extraídas dos códigos submetidos pelos estudantes e os conceitos pedagógicos mobilizados na resolução de exercícios. Este trabalho tem como objetivo projetar, formalizar e validar a **Ontologia ASTBITS v1.0**, um Grafo de Conhecimento em *Web Ontology Language* (OWL 2 DL) voltado à representação semântica do domínio de programação introdutória e de evidências estruturais alinhadas ao esquema JSON da AST do ambiente visual **iVProg** (integrado ao Moodle via iAssign). Adotou-se o roteiro metodológico *Ontology Development 101* articulado ao formalismo CRIA, partindo do núcleo semântico preliminar `v0.4` (22 Componentes de Conhecimento, 7 Áreas de Conhecimento e 48 relações epistemológicas revisadas par a par) e evoluindo-o para uma arquitetura em quatro camadas — Domínio, Tarefa (*Q-Matrix*), Observação (`CodeSubmission`, `ASTElement`, `Evidence`) e Interface com Aprendiz (`Student`) — ancorada nos princípios arquiteturais $\text{AST} \neq \text{KC}$, $\text{Evidência} \neq \text{Domínio}$ e $\text{Grafo} \neq \text{Proficiência}$, excluindo explicitamente a modelagem de *misconceptions* e de proficiência discente. Como resultados, elaborou-se o Dicionário Operacional completo dos 22 KCs, mapeados a 11 subclasses disjuntas de `ASTElement` e classificados quanto à observabilidade estrutural (40,9% direta, 13,6% direta/indireta, 40,9% indireta e 4,5% baixa), e formalizou-se o artefato `ASTBITS_KG_v1_0.owl` (455 axiomas, 225 axiomas lógicos, 18 classes, 15 propriedades de objeto, 6 propriedades de dados e 44 indivíduos). A validação no Protégé Desktop com o raciocinador HermiT 1.4.3.456 — após saneamento de um conflito de datatypes OWL 2 herdado da `v0.4` (`rdf:langString` *versus* `xsd:string` em `genericHint`) — comprovou consistência global e satisfatibilidade plena; a auditoria estrutural confirmou aciclicidade (DAG) e integridade de 83/83 IRIs; e a Prova de Conceito atendeu integralmente às seis Questões de Competência (CQ01–CQ06) via *DL Query* e *SPARQL*. Conclui-se que a ontologia fornece uma base semântica formal, consistente e desacoplada para sustentar futuros extratores automatizados e modelos de *Student Modeling*.
+O ensino introdutório de programação (CS1) enfrenta desafios persistentes relacionados à construção de modelos mentais algorítmicos, frequentemente agravados pelo *gap* semântico entre as Árvores de Sintaxe Abstrata (ASTs) extraídas dos códigos submetidos pelos estudantes e os conceitos pedagógicos mobilizados na resolução de exercícios. Este trabalho tem como objetivo projetar, formalizar e validar a **Ontologia ASTBITS v1.0**, um Grafo de Conhecimento em *Web Ontology Language* (OWL 2 DL) voltado à representação semântica do domínio de programação introdutória e de evidências estruturais alinhadas ao esquema JSON da AST do ambiente visual **iVProg** (integrado ao Moodle via iAssign). Adotou-se o roteiro metodológico *Ontology Development 101* articulado ao formalismo CRIA, partindo do núcleo semântico preliminar `v0.4` (22 Componentes de Conhecimento, 7 Áreas de Conhecimento e 48 relações epistemológicas revisadas par a par) e evoluindo-o para uma arquitetura em quatro camadas — Domínio, Tarefa (*Q-Matrix*), Observação (`CodeSubmission`, `ASTElement`, `Evidence`) e Interface com Aprendiz (`Student`) — ancorada nos princípios arquiteturais $\text{AST} \neq \text{KC}$, $\text{Evidência} \neq \text{Domínio}$ e $\text{Grafo} \neq \text{Proficiência}$, excluindo explicitamente a modelagem de *misconceptions* e de proficiência discente. Como resultados, elaborou-se o Dicionário Operacional completo dos 22 KCs, mapeados a 11 subclasses disjuntas de `ASTElement` e classificados quanto à observabilidade estrutural (40,9% direta, 13,6% direta/indireta, 40,9% indireta e 4,5% baixa), e formalizou-se o artefato `ASTBITS_KG_v1_0.owl` (455 axiomas assertados — 495 com inferências —, 225 axiomas lógicos assertados, 18 classes, 15 propriedades de objeto, 6 propriedades de dados e 44 indivíduos). A validação no Protégé Desktop 5.6.9 com o raciocinador HermiT 1.4.3.456 (executada em 543 ms) — após saneamento de um conflito de datatypes OWL 2 herdado da `v0.4` (`rdf:langString` *versus* `xsd:string` em `genericHint`) — comprovou consistência global e satisfatibilidade plena; a auditoria estrutural confirmou aciclicidade (DAG) e integridade de 83/83 IRIs; e a Prova de Conceito atendeu integralmente às seis Questões de Competência (CQ01–CQ06) via *DL Query* e *SPARQL*. Conclui-se que a ontologia fornece uma base semântica formal, consistente e desacoplada para sustentar futuros extratores automatizados e modelos de *Student Modeling*.
 
 **Palavras-chave:** Engenharia de Ontologias. Grafos de Conhecimento. Web Semântica. OWL 2. Ensino Introdutório de Programação. Árvore de Sintaxe Abstrata. iVProg.
 
@@ -14,7 +14,7 @@ O ensino introdutório de programação (CS1) enfrenta desafios persistentes rel
 
 ## Abstract
 
-Introductory programming education (CS1) faces persistent challenges related to building algorithmic mental models, often compounded by the semantic gap between Abstract Syntax Trees (ASTs) extracted from student code submissions and the pedagogical concepts mobilized during problem solving. This thesis aims to design, formalize, and validate the **ASTBITS v1.0 Ontology**, a Web Ontology Language (OWL 2 DL) Knowledge Graph for the semantic representation of the introductory programming domain and structural evidence aligned with the JSON AST schema of the **iVProg** visual programming environment (integrated with Moodle via iAssign). The study follows the *Ontology Development 101* methodology combined with the CRIA formalism, building upon the preliminary `v0.4` semantic core (22 Knowledge Components, 7 Knowledge Areas, and 48 pairwise-reviewed epistemological relations) and extending it into a four-layer architecture — Domain, Task (*Q-Matrix*), Observation (`CodeSubmission`, `ASTElement`, `Evidence`), and Learner Interface (`Student`) — grounded in the architectural principles $\text{AST} \neq \text{KC}$, $\text{Evidence} \neq \text{Mastery}$, and $\text{Knowledge Graph} \neq \text{Proficiency Model}$, explicitly excluding misconception modeling and student proficiency estimation. As outcomes, a complete Operational Dictionary of the 22 KCs was developed, mapped onto 11 disjoint `ASTElement` subclasses and classified by structural observability (40.9% direct, 13.6% direct/indirect, 40.9% indirect, and 4.5% low), culminating in the `ASTBITS_KG_v1_0.owl` artifact (455 axioms, 225 logical axioms, 18 classes, 15 object properties, 6 data properties, and 44 individuals). Validation in Protégé Desktop using the HermiT 1.4.3.456 reasoner — after resolving an OWL 2 datatype conflict inherited from `v0.4` (`rdf:langString` versus `xsd:string` on `genericHint`) — confirmed global consistency and full class satisfiability; automated structural auditing verified acyclicity (DAG) and integrity across all 83/83 IRIs; and a Proof of Concept satisfied all six Competency Questions (CQ01–CQ06) through DL Query and SPARQL. The results demonstrate that the ontology provides a formal, consistent, and decoupled semantic foundation to support future automated AST extractors and Student Modeling components.
+Introductory programming education (CS1) faces persistent challenges related to building algorithmic mental models, often compounded by the semantic gap between Abstract Syntax Trees (ASTs) extracted from student code submissions and the pedagogical concepts mobilized during problem solving. This thesis aims to design, formalize, and validate the **ASTBITS v1.0 Ontology**, a Web Ontology Language (OWL 2 DL) Knowledge Graph for the semantic representation of the introductory programming domain and structural evidence aligned with the JSON AST schema of the **iVProg** visual programming environment (integrated with Moodle via iAssign). The study follows the *Ontology Development 101* methodology combined with the CRIA formalism, building upon the preliminary `v0.4` semantic core (22 Knowledge Components, 7 Knowledge Areas, and 48 pairwise-reviewed epistemological relations) and extending it into a four-layer architecture — Domain, Task (*Q-Matrix*), Observation (`CodeSubmission`, `ASTElement`, `Evidence`), and Learner Interface (`Student`) — grounded in the architectural principles $\text{AST} \neq \text{KC}$, $\text{Evidence} \neq \text{Mastery}$, and $\text{Knowledge Graph} \neq \text{Proficiency Model}$, explicitly excluding misconception modeling and student proficiency estimation. As outcomes, a complete Operational Dictionary of the 22 KCs was developed, mapped onto 11 disjoint `ASTElement` subclasses and classified by structural observability (40.9% direct, 13.6% direct/indirect, 40.9% indirect, and 4.5% low), culminating in the `ASTBITS_KG_v1_0.owl` artifact (455 asserted axioms — 495 with inferences —, 225 asserted logical axioms, 18 classes, 15 object properties, 6 data properties, and 44 individuals). Validation in Protégé Desktop 5.6.9 using the HermiT 1.4.3.456 reasoner (completed in 543 ms) — after resolving an OWL 2 datatype conflict inherited from `v0.4` (`rdf:langString` versus `xsd:string` on `genericHint`) — confirmed global consistency and full class satisfiability; automated structural auditing verified acyclicity (DAG) and integrity across all 83/83 IRIs; and a Proof of Concept satisfied all six Competency Questions (CQ01–CQ06) through DL Query and SPARQL. The results demonstrate that the ontology provides a formal, consistent, and decoupled semantic foundation to support future automated AST extractors and Student Modeling components.
 
 **Keywords:** Ontology Engineering. Knowledge Graphs. Semantic Web. OWL 2. Introductory Programming Education. Abstract Syntax Tree. iVProg.
 
@@ -53,6 +53,7 @@ Introductory programming education (CS1) faces persistent challenges related to 
 | **RDFS** | *Resource Description Framework Schema* |
 | **SPARQL** | *SPARQL Protocol and RDF Query Language* |
 | **STI** | Sistema Tutor Inteligente |
+| **SWRL** | *Semantic Web Rule Language* |
 | **TBox** | *Terminological Box* (Caixa Terminológica / Esquema de Classes e Propriedades) |
 | **UNA** | *Unique Name Assumption* (Hipótese do Nome Único) |
 | **URI** | *Uniform Resource Identifier* |
@@ -100,7 +101,7 @@ Para alcançar o objetivo geral, estabelecem-se quatro objetivos específicos:
 
 Em estrita conformidade com a especificação arquitetural **ASTBITS v1**, este trabalho concentra-se exclusivamente na **Engenharia da Ontologia** (camada de representação do conhecimento), estabelecendo fronteiras explícitas quanto ao que **não** compõe o escopo da pesquisa:
 
-* **Exclusão de *misconceptions* (erros conceituais):** A ontologia não modela classes, propriedades ou regras de inferência (como SWRL) destinadas ao diagnóstico automático de erros conceituais ou modelos mentais incorretos dos estudantes;
+* **Exclusão de *misconceptions* (erros conceituais):** A ontologia não modela classes, propriedades ou regras de inferência (como *Semantic Web Rule Language* – SWRL) destinadas ao diagnóstico automático de erros conceituais ou modelos mentais incorretos dos estudantes;
 * **Exclusão do modelo de proficiência (*Student Modeling / Knowledge Tracing*):** A ontologia organiza o domínio e registra evidências estruturais observáveis, mas não estima nem armazena probabilidades de domínio ou notas do estudante;
 * **Exclusão de componentes de infraestrutura externa:** Não fazem parte dos entregáveis deste trabalho o desenvolvimento do parser/extrator automatizado em Python ou Java para leitura da base do Moodle, alterações no ambiente iVProg ou construção de interfaces de feedback no Moodle;
 * **Exclusão de análise dinâmica em tempo de execução:** O modelo opera sobre a representação estrutural estática de submissões e não substitui testes funcionais ou compiladores.
@@ -133,7 +134,7 @@ $$\langle \text{Sujeito}, \text{Predicado}, \text{Objeto} \rangle$$
 
 Nessa estrutura, o **Sujeito** identifica o recurso descrito (via IRI ou nó anônimo), o **Predicado** nomeia a propriedade ou relação estabelecida (sempre uma IRI) e o **Objeto** corresponde a outro recurso conectado ou a um valor literal tipado (como uma cadeia de caracteres ou um número inteiro). A composição de um conjunto de triplas RDF dá origem a um grafo direcionado e rotulado, no qual os nós representam entidades ou valores literais e as arestas rotuladas expressam relacionamentos semânticos.
 
-Quando um grafo dessa natureza é estruturado sobre um esquema formal rico em restrições e vocabulário controlado para representar entidades, propriedades e relações de um domínio específico, configura-se um **Grafo de Conhecimento** (*Knowledge Graph*). Conforme destacam Abu-Salih e Alotaibi (2024), Grafos de Conhecimento permitem integrar informações heterogêneas, explicitar dependências conceituais e oferecer suporte computacional a consultas complexas e inferências que seriam difíceis de manter em estruturas imperativas convencionais.
+Quando um grafo dessa natureza é estruturado sobre um esquema formal rico em restrições e vocabulário controlado para representar entidades, propriedades e relações de um domínio específico, configura-se um **Grafo de Conhecimento** (*Knowledge Graph* – KG). Conforme destacam Abu-Salih e Alotaibi (2024), Grafos de Conhecimento permitem integrar informações heterogêneas, explicitar dependências conceituais e oferecer suporte computacional a consultas complexas e inferências que seriam difíceis de manter em estruturas imperativas convencionais.
 
 Embora a semântica de um grafo RDF/OWL independa de sua forma textual, sua serialização em arquivos computacionalmente tratáveis pode assumir diferentes sintaxes padronizadas pelo W3C — tais como *Turtle* (`.ttl`), *JSON-LD*, *N-Triples* e *RDF/XML* (`.owl` / `.rdf`). Enquanto formatos como *Turtle* favorecem a concisão e a legibilidade humana, a sintaxe *RDF/XML* apoia-se na estrutura hierárquica do XML para assegurar ampla interoperabilidade com editores ontológicos, *parsers* e ferramentas consolidadas da Web Semântica (HITZLER; KRÖTZSCH; RUDOLPH, 2009).
 
@@ -283,34 +284,7 @@ A concepção da Ontologia ASTBITS v1.0 é governada por três princípios arqui
 
 Para operacionalizar esses princípios sem acoplamento indevido, a ontologia estrutura-se em **quatro camadas conceituais distintas**, ilustradas na Figura 4.1:
 
-```text
-┌───────────────────────────┐            ┌───────────────────────────┐
-│   CAMADA 2 — TAREFA       │            │  CAMADA 3 — OBSERVAÇÃO    │
-│   ProgrammingProblem      │            │  Student → CodeSubmission │
-│          │ requiresKC     │            │     │ containsASTElement  │
-│          ▼                │            │     ▼                     │
-│       Q-Matrix            │            │  ASTElement (iVProg JSON) │
-│   (KCs requeridos)        │            │     │ generatesEvidence   │
-│          │                │            │     ▼                     │
-│          │                │            │  Evidence (derivedFrom)   │
-│          │                │            │     │ providesEvidenceFor │
-└──────────┼────────────────┘            └─────┼─────────────────────┘
-           │                                   │
-           └───────────────┬───────────────────┘
-                           ▼
-        ┌─────────────────────────────────────────┐
-        │   CAMADA 1 — DOMÍNIO (NÚCLEO v0.4)      │
-        │   KnowledgeArea ↔ KnowledgeComponent    │
-        │   (hasPrerequisite / uses / specializes)│
-        └──────────────────┬──────────────────────┘
-                           │  Estrutura semântica + Evidências por KC
-                           ▼
-        ┌─────────────────────────────────────────┐
-        │   CAMADA 4 — INTERFACE COM APRENDIZ     │
-        │   Student (âncora OWL) → Student Model  │
-        │   e Orientação Adaptativa (externos)    │
-        └─────────────────────────────────────────┘
-```
+![Arquitetura conceitual em quatro camadas da Ontologia ASTBITS v1.0](04_Imagens_e_Anexos/figuras/fig_4_1_arquitetura_camadas.png)
 
 **Figura 4.1:** Arquitetura conceitual em quatro camadas da Ontologia ASTBITS v1.0 e sua fronteira com módulos externos.
 
@@ -381,7 +355,11 @@ O vocabulário relacional da ASTBITS v1.0 compreende **15 Propriedades de Objeto
 
 **Quadro 4.2:** Vocabulário completo de Propriedades de Dados da Ontologia ASTBITS v1.0.
 
-No plano epistemológico da Camada 1, a evolução da base `v0.4` para a `v1.0` preservou integralmente a revisão semântica par a par realizada sobre os 22 KCs ($\binom{22}{2} = 231$ pares examinados), mantendo um conjunto minimalista e não redundante de **48 arestas** distribuídas em quatro propriedades: **22 arestas** de `belongsToArea`, **10 arestas** de `hasPrerequisite`, **12 arestas** de `uses` e **4 arestas** de `specializes`. Conforme fundamentado na especificação ASTBITS v1, propriedades semanticamente sobrepostas ou excessivamente genéricas (como `requires` entre KCs ou `relatedTo`) foram deliberadamente descartadas para evitar o colapso do grafo em uma rede densa de baixo poder discriminativo.
+No plano epistemológico da Camada 1, a evolução da base `v0.4` para a `v1.0` preservou integralmente a revisão semântica par a par realizada sobre os 22 KCs ($\binom{22}{2} = 231$ pares examinados), mantendo um conjunto minimalista e não redundante de **48 arestas** distribuídas em quatro propriedades: **22 arestas** de `belongsToArea`, **10 arestas** de `hasPrerequisite`, **12 arestas** de `uses` e **4 arestas** de `specializes`. Conforme fundamentado na especificação ASTBITS v1, propriedades semanticamente sobrepostas ou excessivamente genéricas (como `requires` entre KCs ou `relatedTo`) foram deliberadamente descartadas para evitar o colapso do grafo em uma rede densa de baixo poder discriminativo. A topologia completa resultante dessa rede epistemológica encontra-se ilustrada na Figura 4.2.
+
+![Grafo semântico da Camada 1 da Ontologia ASTBITS v1.0](04_Imagens_e_Anexos/figuras/fig_4_2_grafo_kcs.png)
+
+**Figura 4.2:** Grafo semântico da Camada 1 da Ontologia ASTBITS v1.0, exibindo os 22 KCs agrupados em suas 7 Áreas (`belongsToArea`) e as relações `hasPrerequisite`, `uses` e `specializes`.
 
 Merece destaque especial a distinção algébrica entre `hasPrerequisite` e `uses`. Enquanto `hasPrerequisite` modela dependência pedagógica antecedente e foi mantida como `owl:TransitiveProperty` (em fidelidade à revisão v0.4, permitindo ao raciocinador derivar cadeias completas de pré-requisitos — como `KC_REC_01 → KC_CF_03 → KC_CF_02 → KC_ALG_01`), a propriedade `uses` foi mantida estritamente **não-transitiva**, pois o fato de um conceito $A$ mobilizar operacionalmente $B$ e $B$ mobilizar $C$ não autoriza inferir acoplamento operacional direto entre $A$ e $C$. Reconhece-se, contudo, a ponderação metodológica da especificação ASTBITS v1 de que a transitividade pedagógica de `hasPrerequisite` deve ser submetida, em trabalhos futuros, à validação empírica com dados reais de desempenho discente.
 
@@ -521,27 +499,29 @@ Um resultado particularmente ilustrativo da importância do raciocínio formal d
 
 Segundo a especificação formal do OWL 2 e do RDF 1.1 (W3C, 2012; W3C, 2014), todo literal acompanhado de etiqueta de idioma recebe automaticamente o datatype `rdf:langString`, cujo espaço de valores é logicamente **disjunto** de `xsd:string`. Diante da coexistência dessas duas asserções, o HermiT deduziu corretamente uma contradição. Para sanar o conflito preservando integralmente o esquema de propriedades definido na `v0.4` (`genericHint` como `owl:DatatypeProperty` de imagem `xsd:string`), removeu-se o atributo `xml:lang="pt"` dos 22 literais de `astbits:genericHint`, mantendo-se a marcação de idioma exclusivamente nas propriedades de anotação (`rdfs:label` e `rdfs:comment`), nas quais `rdf:langString` é válido.
 
-Após essa correção e recarregamento no Protégé Desktop, a nova execução do HermiT concluiu sem alertas, confirmando **consistência global da base de conhecimento** (TBox + ABox sob `owl:AllDisjointClasses` e `owl:AllDifferent`) e **satisfatibilidade plena de todas as 18 classes** (nenhuma classe nomeada equivalente a `owl:Nothing`). O Quadro 5.1 consolida as métricas oficiais reportadas pelo painel *Ontology metrics* do Protégé após a validação.
+Após essa correção e recarregamento no Protégé Desktop (versão 5.6.9, OWL API 4.5.29), a nova execução do HermiT processou toda a ontologia em **543 ms** sem alertas, confirmando **consistência global da base de conhecimento** (TBox + ABox sob `owl:AllDisjointClasses` e `owl:AllDifferent`) e **satisfatibilidade plena de todas as 18 classes** (nenhuma classe nomeada equivalente a `owl:Nothing`). O Quadro 5.1 consolida as métricas oficiais reportadas pelo painel *Ontology metrics* do Protégé, apresentando os totais assertados (sem *Show Inferences*) e os totais expandidos com inferências ativas exibidos na Figura 5.1.
 
-| Métrica OWL (`Ontology metrics` — Protégé / HermiT 1.4.3.456) | Valor Verificado |
-| :--- | :---: |
-| Total de Axiomas (*Axiom*) | **455** |
-| Axiomas Lógicos (*Logical axiom count*) | **225** |
-| Axiomas de Declaração (*Declaration axioms count*) | **83** |
-| Classes (*Class count*) | **18** (7 classes de topo + 11 subclasses `ASTElement`) |
-| Propriedades de Objeto (*Object property count*) | **15** (11 diretas + 4 inversas) |
-| Propriedades de Dados (*Data property count*) | **6** |
-| Indivíduos (*Individual count*) | **44** (7 Áreas + 22 KCs + 15 indivíduos da PoC) |
-| Propriedades de Anotação (*Annotation property count*) | **3** |
-| Axiomas `SubClassOf` | **15** (11 subclasses AST + 4 restrições existenciais) |
-| Axiomas `DisjointClasses` (`AllDisjointClasses`) | **2** |
-| Axiomas `InverseObjectProperties` | **4** |
-| Axiomas `TransitiveObjectProperty` | **4** |
-| Axiomas `ObjectPropertyDomain` / `ObjectPropertyRange` | **15** / **15** |
+| Métrica OWL (`Ontology metrics` — Protégé 5.6.9 / HermiT 1.4.3.456) | Assertado | Com Inferências (`Show Inferences`) |
+| :--- | :---: | :---: |
+| Total de Axiomas (*Axiom*) | **455** | **495** |
+| Axiomas Lógicos (*Logical axiom count*) | **225** | **278** |
+| Axiomas de Declaração (*Declaration axioms count*) | **83** | **83** |
+| Classes (*Class count*) | **18** | **18** |
+| Propriedades de Objeto (*Object property count*) | **15** | **15** |
+| Propriedades de Dados (*Data property count*) | **6** | **6** |
+| Indivíduos (*Individual count*) | **44** | **44** |
+| Propriedades de Anotação (*Annotation property count*) | **3** | **3** |
+| Axiomas `SubClassOf` / `DisjointClasses` | **15** / **2** | **15** / **2** |
+| Propriedades Inversas / Transitivas | **4** / **4** | **4** / **4** |
+| `ObjectPropertyDomain` / `ObjectPropertyRange` | **15** / **15** | **15** / **15** |
+| `ClassAssertion` / `ObjectPropertyAssertion` / `DataPropertyAssertion` | **44** / **81** / **84** | **44** / **81** / **84** |
+| `DifferentIndividuals` / `AnnotationAssertion` | **2** / **134** | **2** / **134** |
 
-**Quadro 5.1:** Métricas formais oficiais de `ASTBITS_KG_v1_0.owl` verificadas no Protégé Desktop com o raciocinador HermiT 1.4.3.456.
+**Quadro 5.1:** Métricas formais oficiais de `ASTBITS_KG_v1_0.owl` verificadas no Protégé Desktop 5.6.9 com o raciocinador HermiT 1.4.3.456 (tempo de raciocínio: 543 ms).
 
-> *[Espaço reservado para Figura 5.1 — Captura do painel Active Ontology / Ontology metrics no Protégé Desktop com o HermiT 1.4.3.456 ativo em estado consistente.]*
+![Métricas oficiais da Ontologia ASTBITS v1.0 no Protégé com HermiT ativo](04_Imagens_e_Anexos/figuras/fig_5_1_metricas_hermit.png)
+
+**Figura 5.1:** Painel *Active ontology / Ontology metrics* no Protégé Desktop 5.6.9 com o raciocinador HermiT 1.4.3.456 ativo (`Reasoner active` e `Show Inferences` habilitados) em estado consistente.
 
 ### 5.2. Auditoria Estrutural do Grafo Pedagógico
 
@@ -582,9 +562,11 @@ Com o raciocinador HermiT ativo sobre a ontologia povoada pela PoC, verificou-se
 * **Transitividade de `hasPrerequisite`:** no indivíduo `astbits:KC_REC_01` (*Recursão*), além dos dois pré-requisitos assertados explicitamente (`KC_CF_03` e `KC_MOD_01`), o HermiT deduziu automaticamente os pré-requisitos indiretos **`astbits:KC_CF_02`** (*Fluxo de controle*) e **`astbits:KC_ALG_01`** (*Conceito de algoritmo*);
 * **Propriedades Inversas:** em `astbits:AREA_ALG`, o raciocinador inferiu automaticamente `astbits:hasKnowledgeComponent astbits:KC_ALG_01`; em `astbits:KC_ALG_01`, preencheu automaticamente `astbits:isPrerequisiteOf` apontando para todos os KCs que dependem direta ou transitivamente de algoritmo (`KC_CF_02`, `KC_CF_03`, `KC_CF_04`, `KC_MOD_01`, `KC_MOD_02` e `KC_REC_01`); e nos KCs evidenciados na PoC (como `astbits:KC_CF_03`), materializou automaticamente a inversa `astbits:hasEvidence`.
 
-> *[Espaço reservado para Figura 5.2 — Captura da aba Individuals by class no Protégé destacando as inferências transitivas em amarelo no indivíduo `astbits:KC_REC_01` e a inferência inversa `hasKnowledgeComponent` em `astbits:AREA_ALG`.]*
+![Inferências transitivas do HermiT no indivíduo KC_REC_01](04_Imagens_e_Anexos/figuras/fig_5_2_inferencias_kc_rec_01.png)
 
-Na etapa seguinte, avaliaram-se formalmente todas as seis Questões de Competência por meio de **DL Query** (executada diretamente no Protégé com HermiT ativo) e de consultas **SPARQL 1.1** (verificadas sobre o grafo RDF/XML). A seguir ilustram-se as formulações representativas da bateria de testes:
+**Figura 5.2:** Painéis *Description* e *Property assertions* do indivíduo `astbits:KC_REC_01` no Protégé Desktop, destacando em amarelo os pré-requisitos transitivos inferidos automaticamente pelo HermiT (`astbits:KC_ALG_01` e `astbits:KC_CF_02`) e os axiomas `Different Individuals`.
+
+Na etapa seguinte, avaliaram-se formalmente todas as seis Questões de Competência por meio de **DL Query** (executada diretamente no Protégé Desktop 5.6.9 com HermiT ativo) e de consultas **SPARQL 1.1** (especificadas segundo o padrão W3C e verificadas programaticamente sobre a serialização RDF/XML, em virtude de incompatibilidade conhecida do *SPARQL Query Plugin 3.0.0* no Protégé 5.6.9). A seguir ilustram-se as formulações representativas da bateria de testes:
 
 * **CQ01 em DL Query (Protégé, opção *Instances*):**
   ```text
@@ -592,7 +574,9 @@ Na etapa seguinte, avaliaram-se formalmente todas as seis Questões de Competên
   ```
   Retornou exatamente `4 of 4` instâncias: `astbits:KC_ALG_01`, `astbits:KC_CF_02`, `astbits:KC_CF_03` e `astbits:KC_MOD_01`, confirmando o fechamento transitivo bidirecional.
 
-> *[Espaço reservado para Figura 5.3 — Captura da aba DL Query no Protégé exibindo a execução da CQ01 (`astbits:isPrerequisiteOf value astbits:KC_REC_01`) e o retorno das 4 instâncias esperadas.]*
+![Execução da CQ01 via DL Query no Protégé Desktop](04_Imagens_e_Anexos/figuras/fig_5_3_dl_query_cq01.png)
+
+**Figura 5.3:** Execução da Questão de Competência CQ01 na aba *DL Query* do Protégé Desktop (`astbits:isPrerequisiteOf value astbits:KC_REC_01`, opção *Instances*), retornando exatamente as 4 instâncias esperadas (`KC_ALG_01`, `KC_CF_02`, `KC_CF_03` e `KC_MOD_01`).
 
 * **CQ05 em SPARQL (rastreabilidade `Submissão → AST → Evidência → KC`):**
   ```sparql
@@ -664,9 +648,9 @@ Este Trabalho de Conclusão de Curso abordou o problema do *gap* semântico entr
 Todos os quatro objetivos específicos estabelecidos no Capítulo 1 foram integralmente atingidos:
 
 1. **Arquitetura ontológica em quatro camadas:** formalizou-se em OWL 2 DL a separação rigorosa entre Domínio (`KnowledgeArea`, `KnowledgeComponent`), Tarefa (`ProgrammingProblem`), Observação (`CodeSubmission`, `ASTElement`, `Evidence`) e Interface com Aprendiz (`Student`), codificando axiomaticamente os princípios $\text{AST} \neq \text{KC}$, $\text{Evidência} \neq \text{Domínio}$ e $\text{Grafo} \neq \text{Proficiência}$;
-2. **Consolidação e axiomatização do núcleo de domínio:** preservou-se integralmente a curadoria par a par da versão preliminar `v0.4` (22 KCs, 7 Áreas e 48 arestas epistemológicas), expandindo o artefato para 455 axiomas (225 lógicos), 18 classes, 15 propriedades de objeto (incluindo 4 inversas), 6 propriedades de dados, axiomas `AllDisjointClasses`, `AllDifferent`, restrições existenciais e correção formal da tipagem OWL 2 em `genericHint`;
+2. **Consolidação e axiomatização do núcleo de domínio:** preservou-se integralmente a curadoria par a par da versão preliminar `v0.4` (22 KCs, 7 Áreas e 48 arestas epistemológicas), expandindo o artefato para 455 axiomas assertados (495 com inferências; 225 lógicos assertados e 278 inferidos), 18 classes, 15 propriedades de objeto (incluindo 4 inversas), 6 propriedades de dados, axiomas `AllDisjointClasses`, `AllDifferent`, restrições existenciais e correção formal da tipagem OWL 2 em `genericHint`;
 3. **Dicionário Operacional dos 22 KCs e mapeamento ao iVProg:** especificou-se operacionalmente cada um dos 22 KCs em cinco dimensões padronizadas, conectando-os às 11 subclasses sintáticas extraídas do esquema JSON real do iVProg e classificando seu grau de observabilidade estrutural;
-4. **Validação formal, estrutural e funcional:** comprovou-se consistência global e satisfatibilidade no raciocinador HermiT 1.4.3.456, aciclicidade (DAG) de `hasPrerequisite` e `specializes`, integridade de 83/83 IRIs sem UUIDs e atendimento pleno às seis Questões de Competência (CQ01–CQ06) via DL Query e SPARQL sobre a Prova de Conceito.
+4. **Validação formal, estrutural e funcional:** comprovou-se consistência global e satisfatibilidade no raciocinador HermiT 1.4.3.456 (em 543 ms), aciclicidade (DAG) de `hasPrerequisite` e `specializes`, integridade de 83/83 IRIs sem UUIDs e atendimento pleno às seis Questões de Competência (CQ01–CQ06) via DL Query e SPARQL sobre a Prova de Conceito.
 
 Como contribuição central, a pesquisa disponibiliza um artefato ontológico limpo, padronizado segundo recomendações W3C, semanticamente auditado e desacoplado de linguagens específicas na camada de domínio, oferecendo base sólida para o ecossistema de pesquisa em Sistemas Tutores Inteligentes voltados ao ensino de programação.
 
@@ -707,7 +691,7 @@ BRACHMAN, R. J.; LEVESQUE, H. J. **Knowledge Representation and Reasoning**. San
 
 DU BOULAY, B. Some difficulties of learning to program. **Journal of Educational Computing Research**, v. 2, n. 1, p. 57–73, 1986.
 
-FRANKFORD, E.; ANTENSTEINER, T.; VIERHAUSER, M.; SAUERWEIN, C.; WALLNER, V.; GROHER, I.; PLÖSCH, R.; BREU, R. A Survey on Feedback Types in Automated Programming Assessment Systems. **ACM Transactions on Computing Education / ACM Computing Surveys**, 2025. DOI: 10.1145/3773911.
+FRANKFORD, E.; ANTENSTEINER, T.; VIERHAUSER, M.; SAUERWEIN, C.; WALLNER, V.; GROHER, I.; PLÖSCH, R.; BREU, R. A Survey on Feedback Types in Automated Programming Assessment Systems. **ACM Transactions on Computing Education (TOCE)**, v. 26, n. 1, art. 14, 2025. DOI: 10.1145/3773911.
 
 GLIMM, B.; HORROCKS, I.; MOTIK, B.; STOILOS, G.; WANG, Z. HermiT: An OWL 2 Reasoner. **Journal of Automated Reasoning**, v. 53, n. 3, p. 245–269, out. 2014.
 
