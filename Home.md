@@ -4,8 +4,9 @@ Dashboard de navegação do vault Obsidian. Para a apresentação completa do pr
 
 ---
 
-## Documento Principal
+## Documentos Principais
 * **[Monografia Oficial](Monografia.md):** Texto integral ilustrado (Resumo, Abstract, Lista de Abreviaturas e Siglas, Capítulos 1 a 6 com Figuras 4.1–5.3, Referências ABNT e Glossário).
+* **[Slides da Defesa (`Apresentacao_TCC_ASTBITS.pptx`)](Apresentacao_TCC_ASTBITS.pptx):** Apresentação widescreen 16:9 (10 slides principais + 2 backups + notas do apresentador).
 
 ---
 

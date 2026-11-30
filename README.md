@@ -36,6 +36,7 @@ Em consonância com a especificação **ASTBITS v1**, a detecção de *misconcep
 ├── README.md                                                     # Apresentação oficial do repositório
 ├── Home.md                                                       # Dashboard de navegação (Obsidian)
 ├── Monografia.md                                                 # Texto integral da monografia (ABNT, ilustrado)
+├── Apresentacao_TCC_ASTBITS.pptx                                 # Slides oficiais da defesa (10 slides + 2 backups + notas)
 ├── 02_Metodologia_e_Modelagem/
 │   ├── ASTBITS_v1_Especificacao_Ontologia_Grafo_Conhecimento.pdf # Especificação arquitetural de referência (ASTBITS v1)
 │   ├── Dicionario_KCs.md                                         # Apêndice A — Dicionário Operacional dos 22 KCs
@@ -68,6 +69,7 @@ Em consonância com a especificação **ASTBITS v1**, a detecção de *misconcep
 
 ## Navegação Rápida
 * **[Monografia Completa](Monografia.md)**
+* **[Slides da Defesa (`.pptx`)](Apresentacao_TCC_ASTBITS.pptx)**
 * **[Ontologia ASTBITS v1.0 (`.owl`)](04_Imagens_e_Anexos/ASTBITS_KG_v1_0.owl)**
 * **[Apêndice A — Dicionário Operacional dos 22 KCs](02_Metodologia_e_Modelagem/Dicionario_KCs.md)**
 * **[Apêndice B — Validação e Consultas (CQ01–CQ06)](02_Metodologia_e_Modelagem/Validacao_e_Consultas_CQs.md)**
