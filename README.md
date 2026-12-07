@@ -13,12 +13,12 @@
 
 ## Navegação Rápida
 
-* 📄 **[Pôster Oficial do TCC (PDF — 90 × 120 cm)](Banner_TCC_ASTBITS_90x120_Grafica.pdf)** *(fonte editável em [`.pptx`](Banner_TCC_ASTBITS_90x120_v3_CatolicaSC.pptx))*
-* 📘 **[Monografia Completa (`Monografia.md`)](Monografia.md)**
-* 🧠 **[Ontologia ASTBITS v1.0 (`ASTBITS_KG_v1_0.owl`)](04_Imagens_e_Anexos/ASTBITS_KG_v1_0.owl)**
-* 📚 **[Apêndice A — Dicionário Operacional dos 22 KCs](02_Metodologia_e_Modelagem/Dicionario_KCs.md)**
-* ✅ **[Apêndice B — Protocolo de Validação e Consultas CQ01–CQ06](02_Metodologia_e_Modelagem/Validacao_e_Consultas_CQs.md)**
-* 🌳 **[Esquema JSON da AST do iVProg](02_Metodologia_e_Modelagem/ivprog_ast_schema.md)**
+* **[Pôster Oficial do TCC (PDF — 90 × 120 cm)](Banner_TCC_ASTBITS_90x120_Grafica.pdf)** *(fonte editável em [`.pptx`](Banner_TCC_ASTBITS_90x120_v3_CatolicaSC.pptx))*
+* **[Monografia Completa (`Monografia.md`)](Monografia.md)**
+* **[Ontologia ASTBITS v1.0 (`ASTBITS_KG_v1_0.owl`)](04_Imagens_e_Anexos/ASTBITS_KG_v1_0.owl)**
+* **[Apêndice A — Dicionário Operacional dos 22 KCs](02_Metodologia_e_Modelagem/Dicionario_KCs.md)**
+* **[Apêndice B — Protocolo de Validação e Consultas CQ01–CQ06](02_Metodologia_e_Modelagem/Validacao_e_Consultas_CQs.md)**
+* **[Esquema JSON da AST do iVProg](02_Metodologia_e_Modelagem/ivprog_ast_schema.md)**
 
 ---
 
