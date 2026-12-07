@@ -1,9 +1,13 @@
-# Obsidian local workspace state
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
+# Obsidian local workspace & editor settings
+.obsidian/
 
 # Third-party reference PDFs & unpublished thesis excerpts (kept locally only)
 01_Fundamentacao_Teorica/Artigos/
+
+# Personal rehearsal notes & intermediate banner drafts (kept locally only)
+Roteiro_Apresentacao.md
+Banner_TCC_ASTBITS_90x120.pptx
+Banner_TCC_ASTBITS_90x120_v2.pptx
 
 # OS / Editor
 .DS_Store
@@ -18,6 +22,3 @@ __pycache__/
 
 # Microsoft Office lock files
 ~$*
-
-# Personal rehearsal notes (kept locally only)
-Roteiro_Apresentacao.md
